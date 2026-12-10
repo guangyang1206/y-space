@@ -672,7 +672,31 @@ img { max-width: 100%; height: auto; display: block; }
   text-decoration: none;
 }
 
+/* Keyboard access and motion-safe progressive enhancement. */
+:where(a, button):focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 4px;
+}
+
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 200;
+  padding: 8px 16px;
+  color: var(--color-text);
+  background: var(--color-bg);
+  box-shadow: var(--shadow-card);
+  transform: translateY(-180%);
+}
+
+.skip-link:focus { transform: translateY(0); }
+
+[id] { scroll-margin-top: 80px; }
+
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .anim-in { opacity: 1; transform: none; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;

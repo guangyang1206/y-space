@@ -3,401 +3,204 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title data-i18n="home.meta.title">YSpace — Personal Portal</title>
-  <meta name="description" content="A personal portal for projects, blog, resume, and more." data-i18n="home.meta.description" data-i18n-attr="content">
-
-  <!-- Structured data: Person + WebSite (home page only) -->
+  <title data-i18n="home.meta.title">杨光 · 技术、内容与 AI 探索 — YSpace</title>
+  <meta name="description" content="杨光的个人空间：全栈开发、开源模型调度、可复用技能与技术写作。在实践中学习 AI，用具体的工作参与通往 AGI 的探索。" data-i18n="home.meta.description" data-i18n-attr="content">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "Person",
-        "@id": "https://yeranyang.com/#person",
-        "name": "Yang Guang",
-        "alternateName": "YANG Guang",
-        "url": "https://yeranyang.com/",
+        "@type": "Person", "@id": "https://yeranyang.com/#person",
+        "name": "杨光", "alternateName": "Yang Guang", "url": "https://yeranyang.com/",
         "image": "https://yeranyang.com/assets/images/avatar.png",
-        "sameAs": [
-          "https://github.com/guangyang1206",
-          "https://x.com/guangyang1206"
-        ],
+        "sameAs": ["https://github.com/guangyang1206", "https://yeranyang.cn/", "https://x.com/guangyang1206"],
         "jobTitle": "Full-stack Developer",
-        "description": "Working at the intersection of websites, content, and AI products."
+        "description": "A developer and writer exploring AI through open-source tools, reusable workflows, and evidence-grounded Chinese data."
       },
       {
-        "@type": "WebSite",
-        "@id": "https://yeranyang.com/#website",
-        "url": "https://yeranyang.com/",
-        "name": "YSpace",
-        "description": "A personal portal for projects, blog, resume, and more.",
-        "publisher": { "@id": "https://yeranyang.com/#person" },
-        "inLanguage": ["en", "zh-CN"]
+        "@type": "WebSite", "@id": "https://yeranyang.com/#website",
+        "url": "https://yeranyang.com/", "name": "YSpace",
+        "description": "Yang Guang's personal space for technology, writing, and AI exploration.",
+        "publisher": { "@id": "https://yeranyang.com/#person" }, "inLanguage": ["en", "zh-CN"]
       }
     ]
   }
   </script>
-
-  <script src="/assets/js/head-boot.js?v=20260502"></script>
+  <script src="/assets/js/head-boot.js?v=20261210"></script>
+  <script src="/assets/js/hero-field.js?v=20261210" defer></script>
   <style>
-    /* ── Home Hero ── */
-    .home-hero {
-      padding: var(--sp-11) 0 var(--sp-10);
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: var(--sp-9);
-      align-items: center;
-      position: relative;
-    }
-    .home-hero::before {
-      content: '';
-      position: absolute;
-      top: -56px; right: -200px;
-      width: 600px; height: 600px;
-      background: radial-gradient(circle, rgba(10,114,239,0.06) 0%, transparent 70%);
-      pointer-events: none;
-      z-index: 0;
-    }
-    [data-theme="dark"] .home-hero::before {
-      background: radial-gradient(circle, rgba(10,114,239,0.08) 0%, transparent 70%);
-    }
-    .home-hero > * { position: relative; z-index: 1; }
-
-    .hero-text { display: flex; flex-direction: column; align-items: flex-start; }
-
-    .hero-greeting {
-      font-family: var(--font-mono);
-      font-size: 0.8125rem;
-      font-weight: 500;
-      color: var(--color-accent);
-      letter-spacing: 0.05em;
-      margin-bottom: var(--sp-4);
-      display: flex;
-      align-items: center;
-      gap: var(--sp-2);
-    }
-    .hero-greeting .dot {
-      width: 6px; height: 6px;
-      border-radius: 50%;
-      background: var(--color-green);
-    }
-
-    .hero-name {
-      font-size: clamp(2.5rem, 7vw, 4rem);
-      font-weight: 700;
-      letter-spacing: -2.88px;
-      line-height: 1.0;
-      margin-bottom: var(--sp-4);
-    }
-    .hero-tagline {
-      font-size: clamp(1.125rem, 2.5vw, 1.375rem);
-      color: var(--color-text-secondary);
-      line-height: 1.6;
-      max-width: 560px;
-      margin-bottom: var(--sp-6);
-    }
-    .hero-actions {
-      display: flex;
-      gap: var(--sp-3);
-      flex-wrap: wrap;
-    }
-
-    /* ── Hero Portrait ── */
-    .hero-portrait {
-      width: 280px;
-      height: 280px;
-      border-radius: var(--r-xl);
-      overflow: hidden;
-      box-shadow: var(--shadow-card);
-      background: var(--color-bg-subtle);
-      flex-shrink: 0;
-    }
-    .hero-portrait img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    /* ── NOW strip ── */
-    .now-strip {
-      display: flex;
-      align-items: center;
-      gap: var(--sp-4);
-      padding: var(--sp-5) 0;
-      border-top: 1px solid var(--color-border-light);
-      border-bottom: 1px solid var(--color-border-light);
-      flex-wrap: wrap;
-    }
-    .now-label {
-      font-family: var(--font-mono);
-      font-size: 0.6875rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.15em;
-      color: var(--color-accent);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-    .now-label .dot {
-      width: 6px; height: 6px;
-      border-radius: 50%;
-      background: var(--color-green);
-    }
-    .now-text {
-      font-size: 0.9375rem;
-      color: var(--color-text);
-      line-height: 1.5;
-      flex: 1;
-      min-width: 240px;
-    }
-    .now-date {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: var(--color-text-muted);
-      white-space: nowrap;
-    }
-
-    /* ── Status Bar ── */
-    .status-bar {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: var(--sp-5);
-      padding: var(--sp-8) 0;
-      border-bottom: 1px solid var(--color-border-light);
-    }
-    .status-item {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-    .status-kicker {
-      font-family: var(--font-mono);
-      font-size: 0.6875rem;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--color-text-muted);
-      margin-bottom: var(--sp-2);
-    }
-    .status-value {
-      font-size: 2rem;
-      font-weight: 700;
-      letter-spacing: -1.28px;
-      line-height: 1;
-      margin-bottom: var(--sp-1);
-      color: var(--color-text);
-    }
-    .status-value .status-sub {
-      font-size: 1rem;
-      font-weight: 500;
-      letter-spacing: -0.2px;
-      color: var(--color-text-secondary);
-      margin-left: 4px;
-    }
-    .status-meta {
-      font-size: 0.8125rem;
-      color: var(--color-text-muted);
-      line-height: 1.5;
-    }
-
-    /* ── Two-column bottom (Writing | Work) ── */
-    .bottom-split {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: var(--sp-9);
-      padding: var(--sp-10) 0 var(--sp-8);
-    }
-    .bottom-col .section-label { margin-bottom: var(--sp-4); }
-    .bottom-col .col-title {
-      font-size: 1.25rem;
-      font-weight: 600;
-      letter-spacing: -0.5px;
-      margin-bottom: var(--sp-4);
-      color: var(--color-text);
-    }
-    .post-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: var(--sp-3);
-      padding: var(--sp-4) 0;
-      border-bottom: 1px solid var(--color-border-light);
-      transition: padding-left var(--duration) var(--ease-out);
-    }
-    .post-item:hover { padding-left: var(--sp-2); }
-    .post-item a {
-      font-size: 0.9375rem;
-      font-weight: 500;
-      color: var(--color-text);
-    }
-    .post-date {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: var(--color-text-muted);
-      white-space: nowrap;
-    }
-    .work-item {
-      display: block;
-      padding: var(--sp-4) 0;
-      border-bottom: 1px solid var(--color-border-light);
-      transition: padding-left var(--duration) var(--ease-out);
-      text-decoration: none;
-    }
-    .work-item:hover { padding-left: var(--sp-2); text-decoration: none; }
-    .work-item .work-title {
-      font-size: 0.9375rem;
-      font-weight: 500;
-      color: var(--color-text);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--sp-3);
-    }
-    .work-item .work-title .arrow {
-      font-family: var(--font-mono);
-      color: var(--color-text-muted);
-      transition: transform var(--duration) var(--ease-out),
-                  color var(--duration) var(--ease-out);
-    }
-    .work-item:hover .work-title .arrow {
-      transform: translateX(3px);
-      color: var(--color-accent);
-    }
-    .work-item .work-desc {
-      font-size: 0.8125rem;
-      color: var(--color-text-muted);
-      line-height: 1.5;
-      margin-top: 4px;
-    }
-    .col-footer {
-      margin-top: var(--sp-5);
-    }
-
+    .home-main { padding-top: 0; }
+    .home-hero { display: grid; grid-template-columns: 1.15fr 1fr; gap: 32px; align-items: center; padding: 76px 0 64px; }
+    .hero-text { min-width: 0; }
+    .hero-identity { display: flex; align-items: center; gap: 12px; margin-bottom: 30px; }
+    .hero-identity img { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; box-shadow: var(--shadow-border); }
+    .hero-identity span { display: block; font-size: 13px; color: var(--color-text-secondary); }
+    .hero-identity strong { display: block; font-size: 15px; font-weight: 500; color: var(--color-text); }
+    .hero-name { font-size: clamp(2.35rem, 4.5vw, 3.65rem); line-height: 1.22; letter-spacing: -2px; font-weight: 600; margin-bottom: 24px; }
+    .hero-name em { font-style: normal; color: var(--color-accent-text); }
+    .hero-tagline { max-width: 560px; font-size: 17px; line-height: 1.95; color: var(--color-text-secondary); margin-bottom: 28px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-note { margin-top: 24px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; color: var(--color-text-muted); }
+    .hero-visual { min-width: 0; align-self: stretch; display: flex; flex-direction: column; justify-content: center; }
+    .field-frame { position: relative; width: 100%; aspect-ratio: 1.16; border-radius: 12px; background: radial-gradient(ellipse at center, var(--color-accent-soft), transparent 70%); overflow: hidden; }
+    .field-frame::before { content: ''; position: absolute; inset: 12%; background-image: linear-gradient(var(--color-border-light) 1px, transparent 1px), linear-gradient(90deg, var(--color-border-light) 1px, transparent 1px); background-size: 32px 32px; opacity: 0.23; mask-image: radial-gradient(ellipse, black, transparent 72%); }
+    #hero-canvas, .field-fallback { position: absolute; inset: 0; width: 100%; height: 100%; }
+    #hero-canvas { opacity: 0; transition: opacity 0.6s; pointer-events: none; }
+    .field-fallback { color: var(--color-accent); transition: opacity 0.6s; }
+    .is-live #hero-canvas { opacity: 1; }
+    .is-live .field-fallback { opacity: 0; }
+    .field-label { position: absolute; font-size: 11px; font-family: var(--font-mono); color: var(--color-text-secondary); padding: 5px 10px; background: var(--color-bg); box-shadow: var(--shadow-border); border-radius: 4px; z-index: 1; }
+    .field-label::before { content: ''; display: inline-block; width: 4px; height: 4px; background: var(--color-accent); border-radius: 50%; vertical-align: middle; margin-right: 7px; }
+    .field-label--build { top: 22%; left: 5%; }
+    .field-label--write { top: 47%; right: 2%; }
+    .field-label--research { bottom: 13%; left: 13%; }
+    .field-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 16px; min-height: 32px; font-size: 11px; color: var(--color-text-muted); }
+    .field-footer span { font-family: var(--font-mono); }
+    #motion-toggle { font: inherit; border: 0; background: transparent; color: var(--color-text-secondary); cursor: pointer; min-height: 36px; padding: 4px 8px; border-radius: 4px; }
+    #motion-toggle[hidden] { display: none; }
+    .now-strip { display: flex; align-items: baseline; gap: 24px; flex-wrap: wrap; padding: 22px 0; border-block: 1px solid var(--color-border-light); }
+    .now-label { color: var(--color-accent-text); font: 11px var(--font-mono); display: inline-flex; align-items: center; gap: 8px; }
+    .now-label::before { content: ''; width: 5px; height: 5px; background: var(--color-accent); border-radius: 50%; }
+    .now-text { flex: 1; color: var(--color-text-secondary); font-size: 14px; min-width: 200px; }
+    .now-date { color: var(--color-text-muted); font: 11px var(--font-mono); }
+    .home-section { padding: 64px 0 0; }
+    .section-heading { display: flex; gap: 20px; justify-content: space-between; align-items: end; margin-bottom: 28px; }
+    .section-heading .section-label { margin-bottom: 8px; }
+    .section-heading h2 { font-size: 26px; line-height: 1.4; letter-spacing: -0.7px; font-weight: 500; }
+    .quiet-link { flex-shrink: 0; font-size: 13px; color: var(--color-text-secondary); }
+    .home-projects { display: grid; grid-template-columns: 1.12fr 1fr; gap: 24px; }
+    .feature-project { display: flex; flex-direction: column; background: var(--color-surface); box-shadow: var(--shadow-card); border-radius: 10px; overflow: hidden; }
+    .project-art { min-height: 170px; position: relative; background: var(--color-bg-subtle); border-bottom: 1px solid var(--color-border-light); display: flex; justify-content: center; align-items: center; }
+    .route-art { width: min(390px, 90%); display: grid; grid-template-columns: 1fr 46px 1fr 46px 1fr; align-items: center; font: 11px var(--font-mono); color: var(--color-text-secondary); }
+    .route-box { text-align: center; padding: 12px 6px; box-shadow: var(--shadow-border); border-radius: 5px; background: var(--color-surface); }
+    .route-box--active { color: var(--color-accent-text); background: var(--color-accent-soft); }
+    .route-wire { height: 1px; background: var(--color-border-light); position: relative; }
+    .route-wire::after { content: ''; width: 5px; height: 5px; position: absolute; right: 0; top: -2px; background: var(--color-accent); border-radius: 50%; }
+    .route-models { display: grid; gap: 8px; }
+    .art-caption { position: absolute; bottom: 12px; left: 20px; font: 10px var(--font-mono); color: var(--color-text-muted); }
+    .skill-art { display: flex; width: 80%; gap: 18px; align-items: center; }
+    .skill-mark { font: 46px var(--font-mono); color: var(--color-accent-text); letter-spacing: -5px; }
+    .skill-lines { font: 11px/2.2 var(--font-mono); color: var(--color-text-secondary); }
+    .skill-lines span { color: var(--color-text-muted); margin-right: 10px; }
+    .feature-body { padding: 26px; display: flex; flex-direction: column; flex: 1; align-items: flex-start; }
+    .project-eyebrow { font: 10px var(--font-mono); color: var(--color-accent-text); margin-bottom: 12px; }
+    .feature-body h3 { font-size: 21px; font-weight: 500; letter-spacing: -0.5px; margin-bottom: 12px; }
+    .feature-body p { font-size: 14px; line-height: 1.8; color: var(--color-text-secondary); margin-bottom: 24px; flex: 1; }
+    .feature-body > a { font-size: 13px; }
+    .research-note { display: grid; grid-template-columns: 220px 1fr auto; gap: 24px; align-items: center; margin-top: 24px; padding: 26px; background: var(--color-bg-subtle); border-radius: 8px; box-shadow: var(--shadow-border); }
+    .research-note h3 { font-size: 18px; font-weight: 500; margin-top: 7px; }
+    .research-note .project-eyebrow { color: var(--color-text-muted); }
+    .research-note p { font-size: 14px; color: var(--color-text-secondary); line-height: 1.8; }
+    .writing-item { display: grid; grid-template-columns: 108px 1fr auto; align-items: baseline; gap: 24px; padding: 24px 0; border-top: 1px solid var(--color-border-light); color: var(--color-text); text-decoration: none; }
+    .writing-item:hover { text-decoration: none; }
+    .writing-item:hover h3 { color: var(--color-accent-text); }
+    .writing-item time { font: 11px var(--font-mono); color: var(--color-text-muted); }
+    .writing-item h3 { font-size: 17px; font-weight: 500; line-height: 1.6; margin-bottom: 6px; transition: color 0.2s; }
+    .writing-item p { color: var(--color-text-secondary); font-size: 13px; line-height: 1.8; }
+    .writing-item .external-arrow { color: var(--color-text-muted); }
+    .writing-source { font-size: 12px; color: var(--color-text-muted); margin-top: 8px; }
+    .home-belief { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; margin-top: 64px; padding: 40px 0 24px; border-top: 1px solid var(--color-border-light); }
+    .home-belief h2 { font-size: 25px; font-weight: 500; line-height: 1.6; letter-spacing: -0.5px; }
+    .home-belief p { font-size: 14px; line-height: 1.9; color: var(--color-text-secondary); margin-bottom: 16px; }
     @media (max-width: 880px) {
-      .home-hero {
-        grid-template-columns: 1fr;
-        gap: var(--sp-6);
-        padding: var(--sp-8) 0 var(--sp-7);
-      }
-      .hero-portrait {
-        order: -1;
-        width: 140px;
-        height: 140px;
-      }
-      .status-bar { grid-template-columns: repeat(2, 1fr); gap: var(--sp-6) var(--sp-5); }
-      .status-value { font-size: 1.625rem; }
-      .bottom-split { grid-template-columns: 1fr; gap: var(--sp-8); padding: var(--sp-8) 0 var(--sp-6); }
-      .post-item { flex-direction: column; align-items: flex-start; gap: var(--sp-1); }
-      .now-strip { flex-direction: column; align-items: flex-start; gap: var(--sp-2); }
+      .home-hero { grid-template-columns: 1fr 0.85fr; padding-top: 48px; gap: 12px; }
+      .hero-name { font-size: 36px; letter-spacing: -1px; }
+      .hero-tagline { font-size: 15px; }
+      .home-projects { grid-template-columns: 1fr 1fr; gap: 16px; }
+      .research-note { grid-template-columns: 1fr; gap: 12px; }
+      .home-belief { gap: 32px; }
+    }
+    @media (max-width: 620px) {
+      .home-hero { grid-template-columns: 1fr; padding: 40px 0 28px; }
+      .hero-identity { margin-bottom: 24px; }
+      .hero-name { font-size: 38px; }
+      .hero-visual { width: min(100%, 400px); justify-self: center; margin-top: 12px; }
+      .field-frame { aspect-ratio: 1.4; }
+      .now-strip { gap: 12px; }
+      .now-text { flex-basis: calc(100% - 70px); min-width: 0; }
+      .now-date { margin-left: 48px; }
+      .home-section { padding-top: 44px; }
+      .section-heading { align-items: start; gap: 12px; }
+      .section-heading h2 { font-size: 22px; }
+      .home-projects, .home-belief { grid-template-columns: 1fr; }
+      .feature-body { padding: 22px; }
+      .writing-item { grid-template-columns: 1fr 16px; gap: 6px 12px; padding: 20px 0; }
+      .writing-item time { grid-column: 1 / -1; }
+      .writing-item h3 { font-size: 16px; }
+      .home-belief { margin-top: 40px; gap: 20px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #hero-canvas { display: none; }
+      .field-fallback { opacity: 1 !important; }
     }
   </style>
 </head>
 <body>
-
-<!-- ═════ Header (shared partial) ═════ -->
+<a class="skip-link" href="#main" data-i18n="home.skip">跳到正文</a>
 <div data-include="/assets/partials/header.html"></div>
-
-<!-- ═════ Main ═════ -->
-<main class="site-main">
-
-  <!-- Hero -->
-  <section class="home-hero">
+<main class="site-main home-main" id="main">
+  <section class="home-hero" aria-labelledby="hero-title">
     <div class="hero-text">
-      <div class="hero-greeting anim-in">
-        <span class="dot pulse"></span>
-        <span data-i18n="home.hero.quote">He never grew up, but he never stopped growing. — Arthur C. Clarke</span>
+      <div class="hero-identity">
+        <img src="/assets/images/avatar.png" alt="" width="42" height="42">
+        <div><strong data-i18n="home.hero.identity">你好，我是杨光</strong><span data-i18n="home.hero.role">全栈开发者 · 技术写作者</span></div>
       </div>
-      <h1 class="hero-name anim-in" data-i18n="home.hero.greeting">Hello, I'm<br>YANG Guang</h1>
-      <p class="hero-tagline anim-in" data-i18n="home.hero.tagline">
-        I work at the intersection of websites, content, and AI products — the person on the team who makes the technical side happen.
-      </p>
-      <div class="hero-actions anim-in">
-        <a href="/projects/" class="btn btn--primary" data-i18n="home.hero.ctaProjects">View Projects →</a>
-        <a href="/about/" class="btn btn--ghost" data-i18n="home.hero.ctaAbout">About Me</a>
+      <h1 class="hero-name" id="hero-title" data-i18n="home.hero.heading">把好奇心，<br>写进<em>代码与文字。</em></h1>
+      <p class="hero-tagline" data-i18n="home.hero.tagline">深耕技术，也认真对待内容。我在实践中持续学习 AI，把研究变成能用的工具、可复用的方法，以及值得分享的文字。</p>
+      <div class="hero-actions">
+        <a href="#selected-work" class="btn btn--primary" data-i18n="home.hero.ctaProjects">看看我在做什么 →</a>
+        <a href="/about/" class="btn btn--ghost" data-i18n="home.hero.ctaAbout">认识我</a>
       </div>
+      <p class="hero-note" data-i18n="home.hero.note">BUILD · WRITE · KEEP EXPLORING</p>
     </div>
-    <div class="hero-portrait anim-in" aria-hidden="true">
-      <img src="/assets/images/avatar.png" alt="">
+    <div class="hero-visual">
+      <div class="field-frame" id="hero-field" aria-hidden="true">
+        <svg class="field-fallback" viewBox="0 0 460 400" fill="none">
+          <g stroke="currentColor" stroke-width="0.8" opacity="0.38">
+            <circle cx="230" cy="195" r="133"/><ellipse cx="230" cy="195" rx="133" ry="48" transform="rotate(-28 230 195)"/>
+            <ellipse cx="230" cy="195" rx="58" ry="133" transform="rotate(32 230 195)"/>
+            <ellipse cx="230" cy="195" rx="107" ry="133" transform="rotate(32 230 195)"/>
+            <ellipse cx="230" cy="195" rx="133" ry="97" transform="rotate(-28 230 195)"/>
+            <path d="M129 109L263 66 354 145 314 291 180 317 101 226Z M129 109L314 291 M263 66L180 317 M101 226L354 145"/>
+          </g>
+          <g fill="currentColor"><circle cx="129" cy="109" r="3"/><circle cx="263" cy="66" r="3"/><circle cx="354" cy="145" r="3"/><circle cx="314" cy="291" r="3"/><circle cx="180" cy="317" r="3"/><circle cx="101" cy="226" r="3"/></g>
+        </svg>
+        <canvas id="hero-canvas" aria-hidden="true"></canvas>
+        <span class="field-label field-label--build" data-i18n="home.field.build">技术 / BUILD</span>
+        <span class="field-label field-label--write" data-i18n="home.field.write">内容 / WRITE</span>
+        <span class="field-label field-label--research" data-i18n="home.field.research">研究 / EXPLORE</span>
+      </div>
+      <div class="field-footer"><span data-i18n="home.field.caption">让不同的探索，彼此连接。</span><button id="motion-toggle" type="button" aria-pressed="false" hidden><span id="motion-label">暂停动效</span></button></div>
     </div>
   </section>
-
-  <!-- NOW strip -->
-  <section class="now-strip scroll-reveal" aria-label="What I'm doing now">
-    <span class="now-label"><span class="dot"></span><span data-i18n="home.now.label">Now</span></span>
-    <span class="now-text" data-i18n="home.now.text">Learning in public — one commit, one article at a time.</span>
-    <span class="now-date" data-i18n="home.now.date">May 2026</span>
+  <section class="now-strip" aria-label="当前关注" data-i18n="home.now.aria" data-i18n-attr="aria-label">
+    <span class="now-label" data-i18n="home.now.label">此刻</span>
+    <p class="now-text" data-i18n="home.now.text">开源模型调度 · 整理可分享的 skills · 筹备中文可验证数据与评测</p>
+    <time class="now-date" datetime="2026-12-10" data-i18n="home.now.date">2026.12</time>
   </section>
-
-  <!-- Status Bar -->
-  <section class="status-bar">
-    <div class="status-item scroll-reveal">
-      <div class="status-kicker" data-i18n="home.status.since.kicker">Since</div>
-      <div class="status-value">2016</div>
-      <div class="status-meta" data-i18n="home.status.since.sub">a decade in</div>
+  <section class="home-section" id="selected-work" aria-labelledby="work-title">
+    <div class="section-heading"><div><p class="section-label" data-i18n="home.work.label">01 / BUILDING IN PUBLIC</p><h2 id="work-title" data-i18n="home.work.heading">让想法，成为具体的东西。</h2></div><a class="quiet-link" href="/projects/" data-i18n="home.work.all">全部项目 →</a></div>
+    <div class="home-projects">
+      <article class="feature-project">
+        <div class="project-art" aria-hidden="true"><div class="route-art"><div class="route-box">TASK</div><div class="route-wire"></div><div class="route-box route-box--active">ROUTER</div><div class="route-wire"></div><div class="route-models"><div class="route-box">MODEL A</div><div class="route-box">MODEL B</div></div></div><span class="art-caption" data-i18n="home.work.router.diagram">路由示意 · 非实时请求</span></div>
+        <div class="feature-body"><span class="project-eyebrow" data-i18n="home.work.router.status">开源项目 / Apache-2.0</span><h3>Adaptive Model Router</h3><p data-i18n="home.work.router.desc">让 Agent 按任务选择模型，而不是把所有步骤交给同一个模型。用约束筛选、候选排序、失败回退和可解释记录，认真处理能力、稳定性与成本的取舍。</p><a href="https://github.com/guangyang1206/adaptive-model-router" target="_blank" rel="noopener noreferrer" data-i18n="home.work.router.link">查看 GitHub 仓库 ↗</a></div>
+      </article>
+      <article class="feature-project">
+        <div class="project-art" aria-hidden="true"><div class="skill-art"><div class="skill-mark">{ }</div><div class="skill-lines"><div><span>01</span> understand</div><div><span>02</span> make &amp; verify</div><div><span>03</span> share &amp; refine</div></div></div><span class="art-caption" data-i18n="home.work.skills.diagram">从一次实践，到可复用的方法</span></div>
+        <div class="feature-body"><span class="project-eyebrow" data-i18n="home.work.skills.status">公开笔记 / 持续整理</span><h3 data-i18n="home.work.skills.title">Skills 与工作流</h3><p data-i18n="home.work.skills.desc">把 Git 历史脱敏、内容核查与 AI 写作流程沉淀下来。分享步骤，也说明适用条件、验证方法和安全边界；技能包的独立许可仍待补齐。</p><a href="/projects/#skills" data-i18n="home.work.skills.link">查看技能与方法 →</a></div>
+      </article>
     </div>
-    <div class="status-item scroll-reveal">
-      <div class="status-kicker" data-i18n="home.status.truth.kicker">Truth</div>
-      <div class="status-value" data-i18n="home.status.truth.value">Seeking</div>
-      <div class="status-meta" data-i18n="home.status.truth.sub">still searching</div>
-    </div>
-    <div class="status-item scroll-reveal">
-      <div class="status-kicker" data-i18n="home.status.craft.kicker">AI &amp; Coding</div>
-      <div class="status-value" data-i18n="home.status.craft.value">Learning</div>
-      <div class="status-meta" data-i18n="home.status.craft.sub">an apprentice's mind</div>
-    </div>
-    <div class="status-item scroll-reveal">
-      <div class="status-kicker" data-i18n="home.status.curiosity.kicker">Curiosity</div>
-      <div class="status-value">∞</div>
-      <div class="status-meta" data-i18n="home.status.curiosity.sub">no upper bound</div>
-    </div>
+    <article class="research-note"><div><span class="project-eyebrow" data-i18n="home.research.status">研究计划 / 筹备中</span><h3 data-i18n="home.research.title">Open Ground（暂定名）</h3></div><p data-i18n="home.research.desc">从有出处的中文事实出发，整理题目、证据与评分标准，探索可供训练和评测使用的开放数据。目前文档先行，尚未发布题集或评测结果。</p><a class="quiet-link" href="/projects/#open-ground" data-i18n="home.research.link">了解计划 →</a></article>
   </section>
-
-  <!-- Bottom: Writing | Work -->
-  <section class="bottom-split">
-    <div class="bottom-col">
-      <p class="section-label" data-i18n="home.latest.label">Recent writings</p>
-      <div class="post-item scroll-reveal">
-        <a href="/blog/launching-a-personal-portal/" data-i18n="home.latest.post1">Launching a Personal Portal</a>
-        <span class="post-date">2025-04</span>
-      </div>
-      <div class="post-item scroll-reveal">
-        <a href="/projects/ai-explainer/" data-i18n="home.latest.post2">AI Explainer: Making AI Accessible</a>
-        <span class="post-date">2025-03</span>
-      </div>
-      <div class="col-footer">
-        <a href="/blog/" class="btn btn--ghost" style="font-size:0.8125rem" data-i18n="home.latest.all">All Posts →</a>
-      </div>
-    </div>
-
-    <div class="bottom-col">
-      <p class="section-label" data-i18n="home.work.label">Selected work</p>
-      <a href="/projects/ai-explainer/" class="work-item scroll-reveal">
-        <div class="work-title">
-          <span data-i18n="home.work.ai.title">AI Explainer</span>
-          <span class="arrow">→</span>
-        </div>
-        <div class="work-desc" data-i18n="home.work.ai.desc">An interactive tool that makes AI concepts approachable.</div>
-      </a>
-      <a href="/projects/personal-portal/" class="work-item scroll-reveal">
-        <div class="work-title">
-          <span data-i18n="home.work.portal.title">Personal Portal</span>
-          <span class="arrow">→</span>
-        </div>
-        <div class="work-desc" data-i18n="home.work.portal.desc">The architecture and design decisions behind this site.</div>
-      </a>
-      <div class="col-footer">
-        <a href="/projects/" class="btn btn--ghost" style="font-size:0.8125rem" data-i18n="home.work.all">All Projects →</a>
-      </div>
-    </div>
+  <section class="home-section" aria-labelledby="writing-title">
+    <div class="section-heading"><div><p class="section-label" data-i18n="home.latest.label">02 / NOTES &amp; IDEAS</p><h2 id="writing-title" data-i18n="home.latest.heading">实践之外，也把思考写下来。</h2></div><a class="quiet-link" href="/blog/" data-i18n="home.latest.all">技术文章 →</a></div>
+    <a class="writing-item" href="https://yeranyang.cn/articles/ai/2026-10-28_php-security-maintenance/article-full.html" target="_blank" rel="noopener noreferrer"><time datetime="2026-10-28">2026.10.28</time><div><h3 lang="zh-CN">从 PHP 安全事件说起：网站背后的信任与维护</h3><p data-i18n="home.latest.php">从一次安全事件，追问依赖、信任链与长期维护的责任。</p></div><span class="external-arrow" aria-hidden="true">↗</span></a>
+    <a class="writing-item" href="https://yeranyang.cn/articles/ai/2026-09-16_how-we-write-wechat-with-ai/article-full.html" target="_blank" rel="noopener noreferrer"><time datetime="2026-09-16">2026.09.16</time><div><h3 lang="zh-CN">我是怎么用 AI 写公众号的</h3><p data-i18n="home.latest.workflow">一条真实的内容工作流：AI 执行动作，人保留判断与发布确认。</p></div><span class="external-arrow" aria-hidden="true">↗</span></a>
+    <a class="writing-item" href="https://yeranyang.cn/articles/ai/2026-05-03_deploy-static-site-lessons/article-full.html" target="_blank" rel="noopener noreferrer"><time datetime="2026-05-03">2026.05.03</time><div><h3 lang="zh-CN">部署静态网站踩坑实录</h3><p data-i18n="home.latest.deploy">从部署排障到脚本交付，记录工程里那些需要自己走一遍的路。</p></div><span class="external-arrow" aria-hidden="true">↗</span></a>
+    <p class="writing-source" data-i18n="home.latest.source">精选自 yeranyang.cn · 中文原文 · 在原站阅读全文</p>
   </section>
-
+  <section class="home-belief" aria-labelledby="belief-title"><div><p class="section-label" data-i18n="home.belief.label">03 / STILL CURIOUS</p><h2 id="belief-title" data-i18n="home.belief.heading">认真做事，<br>也一直保留好奇心。</h2></div><div><p data-i18n="home.belief.text">我关心 AI 能走多远，也关心我们能为它做些什么。对我来说，参与通往 AGI 的探索，可以从一个开源工具、一套可靠的中文数据、一篇诚实的技术分享开始。</p><a class="quiet-link" href="https://github.com/guangyang1206" target="_blank" rel="noopener noreferrer" data-i18n="home.belief.link">在 GitHub 交流 ↗</a></div></section>
 </main>
-
-<!-- ═════ Footer (shared partial) ═════ -->
 <div data-include="/assets/partials/footer.html"></div>
-
 </body>
 </html>

@@ -3,32 +3,34 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title data-i18n="blog.meta.title">Blog — YSpace</title>
-  <meta name="description" content="Blog posts — thoughts on building, learning, and tech." data-i18n="blog.meta.description" data-i18n-attr="content">
-  <script src="/assets/js/head-boot.js?v=20260502"></script>
+  <title data-i18n="blog.meta.title">文章 — YSpace</title>
+  <meta name="description" content="精选技术文章，全文维护在 yeranyang.cn；同时保留本站早期写作记录。" data-i18n="blog.meta.description" data-i18n-attr="content">
+  <script src="/assets/js/head-boot.js?v=20261210"></script>
   <style>
-    .blog-list {
-      margin-top: var(--sp-6);
+    .blog-section { margin-top: var(--sp-8); }
+    .blog-section h2 {
+      font-size: 1.375rem;
+      font-weight: 600;
+      letter-spacing: -0.5px;
+      margin-bottom: var(--sp-2);
     }
+    .blog-section > p { color: var(--color-text-secondary); }
+    .blog-list { margin-top: var(--sp-6); }
     .blog-entry {
       display: grid;
-      grid-template-columns: 120px 1fr;
+      grid-template-columns: 120px minmax(0, 1fr);
       gap: var(--sp-5);
       padding: var(--sp-5) 0;
       border-bottom: 1px solid var(--color-border-light);
       text-decoration: none;
       color: inherit;
-      transition: padding-left var(--duration) var(--ease-out);
+      overflow-wrap: anywhere;
     }
     .blog-entry:hover {
       text-decoration: none;
       color: inherit;
-      padding-left: var(--sp-2);
     }
-    .blog-entry:first-child {
-      padding-top: 0;
-    }
-
+    .blog-entry:first-child { padding-top: 0; }
     .blog-date {
       font-family: var(--font-mono);
       font-size: 0.75rem;
@@ -39,87 +41,144 @@
       font-size: 1.125rem;
       font-weight: 600;
       letter-spacing: -0.32px;
-      margin-bottom: var(--sp-1);
+      margin-bottom: var(--sp-2);
       transition: color var(--duration) var(--ease-out);
     }
     .blog-entry:hover h3 { color: var(--color-accent); }
     .blog-entry p {
       font-size: 0.9375rem;
       color: var(--color-text-secondary);
-      line-height: 1.6;
-      margin-bottom: var(--sp-2);
+      line-height: 1.7;
+      margin-bottom: var(--sp-3);
     }
-
-    .blog-empty {
-      text-align: center;
-      padding: var(--sp-10) 0;
+    .blog-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--sp-2) var(--sp-4);
+      align-items: center;
+      font-size: 0.75rem;
       color: var(--color-text-muted);
     }
-    .blog-empty p {
-      font-size: 1rem;
-      margin-top: var(--sp-3);
+    .blog-read {
+      color: var(--color-accent-text);
+      font-weight: 500;
     }
-
     @media (max-width: 768px) {
       .blog-entry {
-        grid-template-columns: 1fr;
-        gap: var(--sp-1);
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--sp-2);
       }
     }
   </style>
 </head>
 <body>
 
-<!-- Shared header partial -->
 <div data-include="/assets/partials/header.html"></div>
 
 <main class="site-main">
   <section class="page-hero">
-    <p class="section-label anim-in" data-i18n="blog.hero.label">Blog</p>
-    <h1 class="section-title anim-in" data-i18n="blog.hero.title">Writing & Thinking</h1>
-    <p class="section-desc anim-in" data-i18n="blog.hero.desc">Occasional thoughts on building, learning, and working with technology.</p>
+    <p class="section-label anim-in" data-i18n="blog.hero.label">文章</p>
+    <h1 class="section-title anim-in" data-i18n="blog.hero.title">写作与思考</h1>
+    <p class="section-desc anim-in" data-i18n="blog.hero.desc">这里精选技术文章，全文维护在 yeranyang.cn。记录技术实践、AI 工具与内容工作中的观察，也保留本站早期写作的起点。</p>
   </section>
 
-  <div class="blog-list">
-    <a href="/blog/access-control-models/" class="blog-entry scroll-reveal">
-      <div class="blog-date">2026-05-21</div>
-      <div>
-        <h3 data-i18n="blog.posts.accessControl.title">Access Control Models Explained</h3>
-        <p data-i18n="blog.posts.accessControl.desc">A comprehensive guide to ACL, RBAC, ABAC, PBAC, DAC, and MAC — covering core concepts, tradeoffs, and use cases.</p>
-        <div class="tag-list">
-          <span class="badge" data-i18n="blog.tags.security">Security</span>
-          <span class="badge badge--green" data-i18n="blog.tags.architecture">Architecture</span>
+  <section class="blog-section" aria-labelledby="selected-heading">
+    <h2 id="selected-heading" data-i18n="blog.sections.selected.title">精选文章</h2>
+    <p data-i18n="blog.sections.selected.desc">以下五篇均已在 yeranyang.cn 发布，按原始发布日期倒序排列。原文为中文，本站只提供摘要与原文链接。</p>
+    <div class="blog-list">
+      <a href="https://yeranyang.cn/articles/ai/2026-10-28_php-security-maintenance/article-full.html" class="blog-entry" target="_blank" rel="noopener noreferrer">
+        <time class="blog-date" datetime="2026-10-28" data-i18n="blog.posts.php.date">2026-10-28</time>
+        <div>
+          <h3 lang="zh-CN" data-i18n="blog.posts.php.title">从 PHP 安全事件说起：网站背后的信任与维护</h3>
+          <p data-i18n="blog.posts.php.desc">从 PHP 安全事件切入，思考网站背后的依赖、信任与长期维护责任。</p>
+          <div class="blog-meta">
+            <span data-i18n="blog.source.external">来源：yeranyang.cn</span>
+            <span class="badge" data-i18n="blog.language.chinese">中文文章</span>
+            <span class="blog-read" data-i18n="blog.cta.original">阅读原文 ↗</span>
+          </div>
         </div>
-      </div>
-    </a>
+      </a>
+      <a href="https://yeranyang.cn/articles/ai/2026-09-16_how-we-write-wechat-with-ai/article-full.html" class="blog-entry" target="_blank" rel="noopener noreferrer">
+        <time class="blog-date" datetime="2026-09-16" data-i18n="blog.posts.workflow.date">2026-09-16</time>
+        <div>
+          <h3 lang="zh-CN" data-i18n="blog.posts.workflow.title">我是怎么用 AI 写公众号的</h3>
+          <p data-i18n="blog.posts.workflow.desc">记录 AI 参与公众号写作的实践，把写作流程、人的判断与公开规范放在一起讨论。</p>
+          <div class="blog-meta">
+            <span data-i18n="blog.source.external">来源：yeranyang.cn</span>
+            <span class="badge" data-i18n="blog.language.chinese">中文文章</span>
+            <span class="blog-read" data-i18n="blog.cta.original">阅读原文 ↗</span>
+          </div>
+        </div>
+      </a>
+      <a href="https://yeranyang.cn/articles/ai/2026-05-26_ai-internet-rules-fail/article-full.html" class="blog-entry" target="_blank" rel="noopener noreferrer">
+        <time class="blog-date" datetime="2026-05-26" data-i18n="blog.posts.token.date">2026-05-26</time>
+        <div>
+          <h3 lang="zh-CN" data-i18n="blog.posts.token.title">从流量经济到 Token 经济：AI 正在重写产品和商业常识 — 5 个反共识</h3>
+          <p data-i18n="blog.posts.token.desc">以五个反共识视角，讨论从流量到 Token 的变化如何挑战既有的产品与商业判断。</p>
+          <div class="blog-meta">
+            <span data-i18n="blog.source.external">来源：yeranyang.cn</span>
+            <span class="badge" data-i18n="blog.language.chinese">中文文章</span>
+            <span class="blog-read" data-i18n="blog.cta.original">阅读原文 ↗</span>
+          </div>
+        </div>
+      </a>
+      <a href="https://yeranyang.cn/articles/ai/2026-05-17_ai-coding-agent-war/article-full.html" class="blog-entry" target="_blank" rel="noopener noreferrer">
+        <time class="blog-date" datetime="2026-05-17" data-i18n="blog.posts.agents.date">2026-05-17</time>
+        <div>
+          <h3 lang="zh-CN" data-i18n="blog.posts.agents.title">AI 编码 Agent 终端战争</h3>
+          <p data-i18n="blog.posts.agents.desc">观察 AI 编码 Agent 在终端中的演进，以及它们如何改变开发者与工具协作的方式。</p>
+          <div class="blog-meta">
+            <span data-i18n="blog.source.external">来源：yeranyang.cn</span>
+            <span class="badge" data-i18n="blog.language.chinese">中文文章</span>
+            <span class="blog-read" data-i18n="blog.cta.original">阅读原文 ↗</span>
+          </div>
+        </div>
+      </a>
+      <a href="https://yeranyang.cn/articles/ai/2026-05-03_deploy-static-site-lessons/article-full.html" class="blog-entry" target="_blank" rel="noopener noreferrer">
+        <time class="blog-date" datetime="2026-05-03" data-i18n="blog.posts.deploy.date">2026-05-03</time>
+        <div>
+          <h3 lang="zh-CN" data-i18n="blog.posts.deploy.title">部署静态网站踩坑实录</h3>
+          <p data-i18n="blog.posts.deploy.desc">记录静态网站部署过程中的问题与经验，把上线这件小事背后的工程细节写下来。</p>
+          <div class="blog-meta">
+            <span data-i18n="blog.source.external">来源：yeranyang.cn</span>
+            <span class="badge" data-i18n="blog.language.chinese">中文文章</span>
+            <span class="blog-read" data-i18n="blog.cta.original">阅读原文 ↗</span>
+          </div>
+        </div>
+      </a>
+    </div>
+  </section>
 
-    <a href="/blog/launching-a-personal-portal/" class="blog-entry scroll-reveal">
-      <div class="blog-date">2025-04-12</div>
-      <div>
-        <h3 data-i18n="blog.posts.launching.title">Launching a Personal Portal</h3>
-        <p data-i18n="blog.posts.launching.desc">Why I decided to build a personal website from scratch, and the design decisions that shaped it.</p>
-        <div class="tag-list">
-          <span class="badge badge--purple" data-i18n="blog.tags.meta">Meta</span>
-          <span class="badge" data-i18n="blog.tags.design">Design</span>
+  <section class="blog-section" aria-labelledby="archive-heading">
+    <h2 id="archive-heading" data-i18n="blog.sections.archive.title">站内文章与早期记录</h2>
+    <p data-i18n="blog.sections.archive.desc">这两篇保留在 YSpace，沿用原有链接与发布日期。</p>
+    <div class="blog-list">
+      <a href="/blog/access-control-models/" class="blog-entry">
+        <time class="blog-date" datetime="2026-05-21" data-i18n="blog.posts.accessControl.date">2026-05-21</time>
+        <div>
+          <h3 data-i18n="blog.posts.accessControl.title">访问控制模型详解</h3>
+          <p data-i18n="blog.posts.accessControl.desc">系统梳理 ACL、RBAC、ABAC、PBAC、DAC、MAC：核心理念、取舍与适用场景。</p>
+          <div class="blog-meta">
+            <span data-i18n="blog.source.local">来源：YSpace · 站内文章</span>
+            <span class="blog-read" data-i18n="blog.cta.local">阅读站内文章 →</span>
+          </div>
         </div>
-      </div>
-    </a>
-
-    <a href="/projects/ai-explainer/" class="blog-entry scroll-reveal">
-      <div class="blog-date">2025-03-15</div>
-      <div>
-        <h3 data-i18n="blog.posts.aiExplainer.title">Making AI Accessible: The Explainer Project</h3>
-        <p data-i18n="blog.posts.aiExplainer.desc">A deep dive into the AI Explainer project — goals, approach, and what I learned along the way.</p>
-        <div class="tag-list">
-          <span class="badge" data-i18n="blog.tags.ai">AI</span>
-          <span class="badge badge--green" data-i18n="blog.tags.education">Education</span>
+      </a>
+      <a href="/blog/launching-a-personal-portal/" class="blog-entry">
+        <time class="blog-date" datetime="2025-04-12" data-i18n="blog.posts.launching.date">2025-04-12</time>
+        <div>
+          <h3 data-i18n="blog.posts.launching.title">从零开始搭建个人门户</h3>
+          <p data-i18n="blog.posts.launching.desc">为什么决定从头做一个属于自己的网站，以及背后那些设计取舍。</p>
+          <div class="blog-meta">
+            <span data-i18n="blog.source.early">来源：YSpace · 早期记录</span>
+            <span class="blog-read" data-i18n="blog.cta.local">阅读站内文章 →</span>
+          </div>
         </div>
-      </div>
-    </a>
-  </div>
+      </a>
+    </div>
+  </section>
 </main>
 
-<!-- Shared footer partial -->
 <div data-include="/assets/partials/footer.html"></div>
 
 </body>

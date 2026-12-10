@@ -17,7 +17,7 @@
  * search-engine hints without duplicating boilerplate.
  */
 (function () {
-  var CACHE_BUST = 'v=15';
+  var CACHE_BUST = 'v=20261210';
   var SITE_ORIGIN = 'https://yeranyang.com';
 
   // ── Derive canonical path (strip query/hash, ensure trailing slash on dirs) ──

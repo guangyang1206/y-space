@@ -24,71 +24,84 @@
     }
   },
   "home": {
+    "skip": "Skip to content",
     "meta": {
-      "title": "YSpace — Personal Portal",
-      "description": "A personal space for projects, writing, resume, and ongoing exploration."
+      "title": "Yang Guang · Technology, Writing & AI — YSpace",
+      "description": "Yang Guang's personal space: full-stack development, open-source model routing, reusable workflows, and technical writing. Learning AI by building and contributing."
     },
     "hero": {
-      "quote": "He never grew up, but he never stopped growing. — Arthur C. Clarke",
-      "greeting": "Hello, I'm<br>YANG Guang",
-      "tagline": "I work where websites, content, and AI products meet — turning ideas into technical reality.",
-      "ctaProjects": "View Projects →",
-      "ctaAbout": "About Me"
+      "identity": "Hello, I'm Yang Guang",
+      "role": "Full-stack developer · Technical writer",
+      "heading": "Turning curiosity<br>into <em>code & words.</em>",
+      "tagline": "I build technology and care about how we share it. I learn AI through practice, turning questions into useful tools, reusable methods, and writing worth sharing.",
+      "ctaProjects": "Explore my work →",
+      "ctaAbout": "About me",
+      "note": "BUILD · WRITE · KEEP EXPLORING"
     },
+    "field": {
+      "build": "BUILD",
+      "write": "WRITE",
+      "research": "EXPLORE",
+      "caption": "Different explorations. Shared connections."
+    },
+    "motion": { "pause": "Pause motion", "resume": "Resume motion" },
     "now": {
-      "label": "Now",
-      "text": "Learning in public — one commit and one article at a time.",
-      "date": "May 2026"
-    },
-    "status": {
-      "since": {
-        "kicker": "Since",
-        "sub": "a decade in"
-      },
-      "truth": {
-        "kicker": "Truth",
-        "value": "Seeking",
-        "sub": "still looking for answers"
-      },
-      "craft": {
-        "kicker": "AI & Coding",
-        "value": "Learning",
-        "sub": "with an apprentice's mind"
-      },
-      "curiosity": {
-        "kicker": "Curiosity",
-        "sub": "no upper bound"
-      }
-    },
-    "latest": {
-      "label": "Recent writings",
-      "post1": "Launching a Personal Portal",
-      "post2": "AI Explainer: Making AI Accessible",
-      "all": "All Posts →"
+      "aria": "Current focus",
+      "label": "NOW",
+      "text": "Open-source model routing · Sharing skills · Planning evidence-grounded Chinese data and evaluation",
+      "date": "DEC 2026"
     },
     "work": {
-      "label": "Selected work",
-      "ai": {
-        "title": "AI Explainer",
-        "desc": "An interactive tool for making AI concepts easier to understand."
+      "label": "01 / BUILDING IN PUBLIC",
+      "heading": "Ideas, made tangible.",
+      "all": "All projects →",
+      "router": {
+        "diagram": "Routing illustration · Not live traffic",
+        "status": "OPEN SOURCE / Apache-2.0",
+        "desc": "Help agents choose a model for each task, rather than sending every step to the same one. Constraint filtering, candidate ranking, failure fallback, and explainable traces make the trade-offs visible.",
+        "link": "View on GitHub ↗"
       },
-      "portal": {
-        "title": "Personal Portal",
-        "desc": "The architecture and design decisions behind this site."
-      },
-      "all": "All Projects →"
+      "skills": {
+        "diagram": "From one experiment to a reusable method",
+        "status": "PUBLIC NOTES / IN PROGRESS",
+        "title": "Skills & workflows",
+        "desc": "Notes on Git history sanitization, source checking, and AI-assisted writing. Sharing the steps alongside their limits, checks, and safeguards. Standalone skill licensing is still pending.",
+        "link": "Explore skills & methods →"
+      }
+    },
+    "research": {
+      "status": "RESEARCH PLAN / PREPARATION",
+      "title": "Open Ground (working title)",
+      "desc": "Exploring open Chinese-language task data with sources, evidence, and scoring criteria for training and evaluation. Documentation comes first; no dataset or evaluation results have been released yet.",
+      "link": "Read the plan →"
+    },
+    "latest": {
+      "label": "02 / NOTES & IDEAS",
+      "heading": "Building, then thinking it through.",
+      "all": "Technical writing →",
+      "php": "What a security incident reveals about dependencies, trust, and long-term maintenance.",
+      "workflow": "A real publishing workflow: AI handles actions; people retain judgment and publication approval.",
+      "deploy": "A practical record of deployment troubleshooting and the work behind a static site.",
+      "source": "Selected from yeranyang.cn · Written in Chinese · Full articles on the original site"
+    },
+    "belief": {
+      "label": "03 / STILL CURIOUS",
+      "heading": "Care about the work.<br>Stay curious.",
+      "text": "I wonder how far AI can go, and what we can contribute along the way. For me, participating in the exploration toward AGI starts with concrete work: an open-source tool, reliable Chinese data, or an honest technical article.",
+      "link": "Connect on GitHub ↗"
     }
   },
   "about": {
     "meta": {
       "title": "About — YSpace",
-      "description": "A short introduction to my background, interests, and current explorations."
+      "description": "Yang Guang, a full-stack developer working across technology and content, learning AI through open-source tools, reusable methods, and reliable Chinese-language data."
     },
     "hero": {
       "kicker": "About",
       "title": "A short introduction",
-      "desc": "Developer, tinkerer, lifelong learner — here's the short version."
+      "desc": "A full-stack developer working across technology and content, learning AI, and always curious about how things work."
     },
+    "avatar": "Portrait of Yang Guang",
     "sidebar": {
       "location": {
         "label": "Location",
@@ -96,7 +109,7 @@
       },
       "focus": {
         "label": "Focus",
-        "value": "AI · Full-stack Development"
+        "value": "Full-stack development · AI · Content"
       },
       "education": {
         "label": "Education",
@@ -104,43 +117,50 @@
       },
       "status": {
         "label": "Status",
-        "value": "Deep seeking"
+        "value": "Learning by building and testing"
       }
     },
     "who": {
       "heading": "Who I am",
-      "p1": "Hi, I'm Yang Guang — a developer who enjoys building things for the web. Whether it's a web app, a small tool, or an AI experiment, if it involves code, I'm probably curious about it.",
-      "p2": "I come from a full-stack background, and these days I spend most of my time around AI — building LLM-powered apps and knowledge-base Q&A experiments. Along the way, I've also shipped corporate sites, content platforms, and data products, often helping teams move ideas forward through collaboration. Beyond the code itself, I care about how content flows, how ideas travel, and how AI can fit into everyday team workflows in practical ways.",
-      "p3": "I started with curiosity and a text editor. Over time, that curiosity grew into an appreciation for clean architecture, thoughtful design, and technology that feels a little more human."
+      "p1": "I'm Yang Guang, a full-stack developer. My work has long sat between technology and content. I enjoy investigating problems and turning ideas into small tools that people can use and understand.",
+      "p2": "I'm continually learning about AI through model routing, coding tools, and content workflows, documenting what I try along the way. I like breaking problems down, testing my understanding with code and evidence, and sharing what proves useful.",
+      "p3": "I hope to contribute concrete work to the exploration toward AGI through open-source tools, reusable methods, and reliable Chinese-language data. I do not need an answer to everything right away. I would rather keep learning and make each piece of work a little more solid."
     },
     "doing": {
-      "heading": "What I do",
-      "p1": "I build full-stack applications, explore AI tools, and write down what I learn along the way. These days, I'm focused on making complex ideas easier to understand through small tools, clear writing, and honest examples."
+      "heading": "What I'm working on",
+      "p1": "I'm organizing public projects, skill notes, and methods for AI-assisted writing, while planning an initiative for verifiable Chinese-language data and evaluation. I keep completed work, evolving methods, and untested plans clearly distinguished."
     },
     "interests": {
       "heading": "Interests",
       "ai": {
-        "title": "AI & Machine Learning",
-        "desc": "Making AI easier to understand"
+        "number": "01",
+        "title": "AI & machine learning",
+        "desc": "Learning through hands-on testing"
       },
       "design": {
-        "title": "Design Systems",
+        "number": "02",
+        "title": "Design systems",
         "desc": "Where code meets craft"
       },
       "writing": {
-        "title": "Technical Writing",
+        "number": "03",
+        "title": "Technical writing",
         "desc": "Plain words for complex ideas"
       },
       "oss": {
-        "title": "Open Source",
-        "desc": "Building in the open"
+        "number": "04",
+        "title": "Open source & reusable methods",
+        "desc": "Public notes, explicit limitations"
       }
     },
     "site": {
       "heading": "About this site",
-      "p1": "This site is a static, hand-crafted portal — plain HTML, CSS, and JavaScript, with no frameworks or build tools. It's designed to stay fast, lightweight, and easy to host almost anywhere. The design language borrows from",
+      "p1": "This is a hand-crafted static site built with HTML, CSS, and JavaScript, with a simple structure designed for straightforward maintenance. The design language draws on",
       "p1_link": "awesome-design-md",
-      "p1_tail": ", with a visual tone inspired by Vercel's system."
+      "p1_tail": ", with a visual tone inspired by Vercel's system.",
+      "stations": "YSpace is the starting point for my profile, projects, and selected writing. Full technical articles are maintained separately on",
+      "writingLink": "yeranyang.cn (Chinese-language writing)",
+      "stationsTail": ". The two sites have different roles; full articles are not duplicated here."
     },
     "social": {
       "github": "GitHub",
@@ -371,71 +391,161 @@
   },
   "blog": {
     "meta": {
-      "title": "Blog — YSpace",
-      "description": "Notes and essays on building, learning, and working with technology."
+      "title": "Writing — YSpace",
+      "description": "Selected technical articles, with full texts maintained on yeranyang.cn, plus early writing from this site."
     },
     "hero": {
-      "label": "Blog",
-      "title": "Writing & Thinking",
-      "desc": "Occasional notes on building, learning, and working with technology."
+      "label": "Writing",
+      "title": "Writing & thinking",
+      "desc": "Selected technical articles, with full texts maintained on yeranyang.cn. Notes on engineering, AI tools, and content work, alongside the early writing that started here."
+    },
+    "sections": {
+      "selected": {
+        "title": "Selected articles",
+        "desc": "All five articles are published on yeranyang.cn, newest first by original publication date. The full texts are in Chinese; this page provides summaries and links, not English editions."
+      },
+      "archive": {
+        "title": "On-site articles & early notes",
+        "desc": "These two articles remain on YSpace with their original links and publication dates."
+      }
+    },
+    "source": {
+      "external": "Source: yeranyang.cn",
+      "local": "Source: YSpace · On-site article",
+      "early": "Source: YSpace · Early note"
+    },
+    "language": {
+      "chinese": "Chinese-language article"
+    },
+    "cta": {
+      "original": "Read original ↗",
+      "local": "Read on YSpace →"
     },
     "posts": {
+      "php": {
+        "date": "2026-10-28",
+        "title": "从 PHP 安全事件说起：网站背后的信任与维护",
+        "desc": "A PHP security incident as a starting point for thinking about dependencies, trust, and the long-term responsibility of maintaining a website."
+      },
+      "workflow": {
+        "date": "2026-09-16",
+        "title": "我是怎么用 AI 写公众号的",
+        "desc": "A practical account of writing for a WeChat Official Account with AI, bringing together the workflow, human judgment, and public writing standards."
+      },
+      "token": {
+        "date": "2026-05-26",
+        "title": "从流量经济到 Token 经济：AI 正在重写产品和商业常识 — 5 个反共识",
+        "desc": "Five counterintuitive perspectives on how the shift from traffic to tokens challenges familiar assumptions about products and business."
+      },
+      "agents": {
+        "date": "2026-05-17",
+        "title": "AI 编码 Agent 终端战争",
+        "desc": "An observation of terminal-based AI coding agents and how they are changing the way developers work with their tools."
+      },
+      "deploy": {
+        "date": "2026-05-03",
+        "title": "部署静态网站踩坑实录",
+        "desc": "Problems and lessons from deploying a static website, documenting the engineering details behind an apparently simple launch."
+      },
       "accessControl": {
+        "date": "2026-05-21",
         "title": "Access Control Models Explained",
         "desc": "A practical guide to ACL, RBAC, ABAC, PBAC, DAC, and MAC — covering core concepts, trade-offs, and use cases."
       },
       "launching": {
+        "date": "2025-04-12",
         "title": "Launching a Personal Portal",
         "desc": "Why I decided to build a personal website from scratch, and the design decisions that shaped it."
-      },
-      "aiExplainer": {
-        "title": "Making AI Accessible: The Explainer Project",
-        "desc": "A deep dive into the AI Explainer project — goals, approach, and what I learned along the way."
       }
-    },
-    "tags": {
-      "security": "Security",
-      "architecture": "Architecture",
-      "meta": "Meta",
-      "design": "Design",
-      "ai": "AI",
-      "education": "Education"
     }
   },
   "projects": {
     "meta": {
       "title": "Projects — YSpace",
-      "description": "Project portfolio — things I've built and worked on."
+      "description": "Public projects, skill notes, and a Chinese-language data initiative: work you can inspect, with unfinished work clearly marked."
     },
     "hero": {
       "label": "Projects",
-      "title": "Things I've built",
-      "desc": "A collection of projects, experiments, and side quests — some useful, some just for fun."
+      "title": "Turning curiosity into concrete work",
+      "desc": "Model routing, content tools, reusable notes, and a Chinese-language data initiative. A clear distinction between available projects, evolving methods, and plans still taking shape."
+    },
+    "sections": {
+      "tools": {
+        "title": "Public projects",
+        "desc": "Code and documentation you can inspect. Descriptions stay within what the repositories document; experiments are not promises of real-world gains."
+      },
+      "skills": {
+        "title": "Skill notes & content workflows",
+        "desc": "Practical experience turned into reusable methods, with public notes and writing standards kept distinct from installable packages."
+      },
+      "ground": {
+        "title": "Next: verifiable Chinese-language data",
+        "desc": "Start with a clear task and supporting evidence, then examine the model's answer."
+      },
+      "early": {
+        "title": "Early experiments",
+        "desc": "The starting points and design decisions, preserved as part of an ongoing learning process."
+      }
     },
     "items": {
+      "router": {
+        "number": "01",
+        "status": "Public repository · Apache-2.0",
+        "title": "Adaptive Model Router",
+        "desc": "A task-aware model routing SDK for TypeScript that filters constraints before ranking candidates. The repository documents seven provider integrations, fallback handling, and a trace dashboard for inspecting routing decisions.",
+        "details": "The project has grown from core routing to evaluation gates, semantic caching, human-in-the-loop route learning, and an optional self-hosted team control plane.",
+        "note": "Decisions should be explainable and degradation visible. The core SDK has zero runtime dependencies; the self-hosted team control plane is optional."
+      },
+      "compass": {
+        "number": "02",
+        "status": "Experimental project · MIT",
+        "title": "Zhiwei · Topic Compass",
+        "desc": "An experimental project for topic scoring and cross-platform publishing analysis. It explores ways to make editorial decisions and publishing observations easier to discuss and review.",
+        "note": "Shown as a supporting experiment in content tooling, without promises of traffic growth or other unverified numerical gains."
+      },
+      "sanitize": {
+        "number": "03",
+        "status": "Public skill notes · License pending",
+        "title": "Git history sanitization notes",
+        "desc": "A public git-history-sanitize / SKILL.md documenting an approach to sanitizing Git history. It has no standalone LICENSE; check permissions before reuse. It is not presented as a ready-to-install open-source package.",
+        "note": "History sanitization involves destructive rewriting: back up first and obtain explicit human confirmation. Rotate leaked credentials separately. Rewriting cannot guarantee removal of remote, cached, or third-party copies."
+      },
+      "workflow": {
+        "number": "04",
+        "status": "Public standards · Evolving",
+        "title": "AI-assisted content workflow",
+        "desc": "Technical writing practices documented in public content standards and an article about using AI for a WeChat Official Account. The methods are still being refined; the standards are not a packaged Skill.",
+        "note": "The inspectable sources are CONTENT_STANDARD.md and the Chinese article on the author's AI-assisted WeChat writing process, not a published installation package."
+      },
+      "ground": {
+        "number": "05",
+        "status": "Planning · Documentation first",
+        "title": "Open Ground (working title)",
+        "desc": "A planned initiative for verifiable Chinese-language data and evaluation. Materials would pair tasks with evidence, answers, and scoring rubrics: inspectable groundwork for the exploration toward AGI, not another leaderboard.",
+        "production": "The plan is to use open-weight models developed in China to assist production, without tying the workflow to one vendor. Materials would require human review and traceable evidence.",
+        "separation": "Training and evaluation materials would be kept separate, rather than using the same data to train a model and demonstrate its results.",
+        "license": "Review source, model, and material licenses before curation and release. Public accessibility does not imply unrestricted redistribution.",
+        "note": "Documentation and methods are in preparation; no dataset or evaluation results have been released. The plan is to open the data, scoring rules, and tools gradually, with small, approachable ways for others to contribute."
+      },
       "aiExplainer": {
+        "number": "06",
+        "status": "Early experiment · AI education",
         "title": "AI Explainer",
         "desc": "An interactive educational page that makes complex AI concepts easier to understand through clear visuals and plain language."
       },
       "personalPortal": {
+        "number": "07",
+        "status": "Early experiment · Static site",
         "title": "Personal Portal",
         "desc": "This site — a static, hand-crafted personal portal with a design system inspired by Vercel. No frameworks, just HTML/CSS/JS."
-      },
-      "comingSoon": {
-        "title": "Coming Soon",
-        "desc": "More projects are on the way. Stay tuned for new experiments and builds.",
-        "status": "TBD"
       }
     },
-    "tags": {
-      "ai": "AI",
-      "education": "Education",
-      "meta": "Meta",
-      "design": "Design",
-      "upcoming": "Upcoming"
-    },
     "cta": {
-      "view": "View →"
+      "view": "View project →",
+      "repo": "View GitHub repository →",
+      "skillNote": "Read public skill notes →",
+      "standard": "Read content standards →",
+      "workflowArticle": "Read the article (Chinese) →"
     }
   },
   "launching-a-personal-portal": {

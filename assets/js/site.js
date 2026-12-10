@@ -32,7 +32,9 @@ function updateThemeIcon() {
 /* ── Mobile Menu ── */
 function toggleMobileMenu() {
   const nav = document.querySelector('.mobile-nav');
-  if (nav) nav.classList.toggle('open');
+  if (!nav) return;
+  const isOpen = nav.classList.toggle('open');
+  document.querySelector('.mobile-menu-btn')?.setAttribute('aria-expanded', String(isOpen));
 }
 
 /* ── Scroll Animations ── */

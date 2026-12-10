@@ -3,160 +3,226 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title data-i18n="projects.meta.title">Projects — YSpace</title>
-  <meta name="description" content="Project portfolio — things I've built and worked on." data-i18n="projects.meta.description" data-i18n-attr="content">
-  <script src="/assets/js/head-boot.js?v=20260502"></script>
+  <title data-i18n="projects.meta.title">项目 — YSpace</title>
+  <meta name="description" content="公开项目、技能笔记与中文数据计划：记录已经做的工作，也说明尚未完成的部分。" data-i18n="projects.meta.description" data-i18n-attr="content">
+  <script src="/assets/js/head-boot.js?v=20261210"></script>
   <style>
+    .project-section {
+      margin-top: var(--sp-8);
+      scroll-margin-top: 80px;
+    }
+    .project-section h2 {
+      font-size: 1.375rem;
+      font-weight: 600;
+      letter-spacing: -0.5px;
+      margin-bottom: var(--sp-2);
+    }
+    .project-section > p {
+      color: var(--color-text-secondary);
+      max-width: 720px;
+    }
     .project-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: var(--sp-5);
-      margin-top: var(--sp-6);
+      margin-top: var(--sp-5);
     }
-
     .project-card {
-      padding: 0;
-      overflow: hidden;
-      text-decoration: none;
-      color: inherit;
+      min-width: 0;
       display: flex;
       flex-direction: column;
+      overflow-wrap: anywhere;
     }
-    .project-card:hover { text-decoration: none; color: inherit; }
-
-    .project-thumb {
-      height: 180px;
-      background: var(--color-bg-subtle);
+    .project-card:hover {
+      transform: none;
+      box-shadow: var(--shadow-card);
+    }
+    .project-top {
       display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 3rem;
-      border-bottom: 1px solid var(--color-border-light);
-      position: relative;
-      overflow: hidden;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--sp-3);
+      margin-bottom: var(--sp-5);
     }
-    .project-thumb::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(135deg, transparent 50%, rgba(10,114,239,0.03) 100%);
+    .project-number {
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      color: var(--color-text-muted);
     }
-
-    .project-body {
-      padding: var(--sp-5);
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-    }
-    .project-body h3 {
+    .project-card h3 {
       font-size: 1.25rem;
       font-weight: 600;
       letter-spacing: -0.5px;
-      margin-bottom: var(--sp-1);
-    }
-    .project-body .project-desc {
-      font-size: 0.9375rem;
-      color: var(--color-text-secondary);
-      line-height: 1.6;
-      flex: 1;
       margin-bottom: var(--sp-3);
     }
-    .project-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+    .project-desc {
+      font-size: 0.9375rem;
+      color: var(--color-text-secondary);
+      line-height: 1.7;
+      margin-bottom: var(--sp-4);
     }
-    .project-link {
+    .project-note {
       font-size: 0.8125rem;
+      color: var(--color-text-muted);
+      line-height: 1.7;
+      padding-top: var(--sp-3);
+      border-top: 1px solid var(--color-border-light);
+      margin-bottom: var(--sp-4);
+    }
+    .project-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--sp-3) var(--sp-5);
+      margin-top: auto;
+      font-size: 0.875rem;
       font-weight: 500;
-      color: var(--color-accent);
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
     }
-
-    .project-status {
-      font-family: var(--font-mono);
-      font-size: 0.6875rem;
-      text-transform: uppercase;
+    .project-plan {
+      margin-top: var(--sp-5);
+      border-left: 2px solid var(--color-accent);
     }
-
+    .project-plan ul {
+      padding-left: var(--sp-5);
+      margin-bottom: var(--sp-4);
+      color: var(--color-text-secondary);
+      font-size: 0.9375rem;
+      line-height: 1.7;
+    }
+    .project-plan li + li { margin-top: var(--sp-2); }
+    .project-plan .project-note { margin-bottom: 0; }
     @media (max-width: 768px) {
-      .project-grid { grid-template-columns: 1fr; }
+      .project-grid { grid-template-columns: minmax(0, 1fr); }
+      .project-card { padding: var(--sp-4); }
     }
   </style>
 </head>
 <body>
 
-<!-- Shared header partial -->
 <div data-include="/assets/partials/header.html"></div>
 
 <main class="site-main">
   <section class="page-hero">
-    <p class="section-label anim-in" data-i18n="projects.hero.label">Projects</p>
-    <h1 class="section-title anim-in" data-i18n="projects.hero.title">Things I've built</h1>
-    <p class="section-desc anim-in" data-i18n="projects.hero.desc">A collection of projects, experiments, and side quests. Some useful, some just for fun.</p>
+    <p class="section-label anim-in" data-i18n="projects.hero.label">项目</p>
+    <h1 class="section-title anim-in" data-i18n="projects.hero.title">把探索做成具体的工作</h1>
+    <p class="section-desc anim-in" data-i18n="projects.hero.desc">从模型路由、内容工具，到技能笔记与中文数据计划。区分可查看的项目、持续整理的方法，以及尚在筹备的方向。</p>
   </section>
 
-  <div class="project-grid">
-
-    <!-- AI Explainer -->
-    <a href="/projects/ai-explainer/" class="card project-card scroll-reveal">
-      <div class="project-thumb">🧠</div>
-      <div class="project-body">
-        <h3 data-i18n="projects.items.aiExplainer.title">AI Explainer</h3>
-        <p class="project-desc" data-i18n="projects.items.aiExplainer.desc">
-          An interactive educational page that makes complex AI concepts easier to understand through clear visuals and plain language.
-        </p>
-        <div class="project-meta">
-          <div class="tag-list">
-            <span class="badge" data-i18n="projects.tags.ai">AI</span>
-            <span class="badge badge--green" data-i18n="projects.tags.education">Education</span>
-          </div>
-          <span class="project-link" data-i18n="projects.cta.view">View →</span>
+  <section class="project-section" aria-labelledby="tools-heading">
+    <h2 id="tools-heading" data-i18n="projects.sections.tools.title">公开项目</h2>
+    <p data-i18n="projects.sections.tools.desc">代码与文档公开可查；能力描述以仓库说明为边界，不以实验结果承诺实际收益。</p>
+    <div class="project-grid">
+      <article class="card project-card">
+        <div class="project-top">
+          <span class="project-number" aria-hidden="true" data-i18n="projects.items.router.number">01</span>
+          <span class="badge" data-i18n="projects.items.router.status">公开仓库 · Apache-2.0</span>
         </div>
-      </div>
-    </a>
-
-    <!-- Personal Portal -->
-    <a href="/projects/personal-portal/" class="card project-card scroll-reveal">
-      <div class="project-thumb">🏗️</div>
-      <div class="project-body">
-        <h3 data-i18n="projects.items.personalPortal.title">Personal Portal</h3>
-        <p class="project-desc" data-i18n="projects.items.personalPortal.desc">
-          This site — a static, hand-crafted personal portal with a design system inspired by Vercel. No frameworks, just HTML/CSS/JS.
-        </p>
-        <div class="project-meta">
-          <div class="tag-list">
-            <span class="badge badge--purple" data-i18n="projects.tags.meta">Meta</span>
-            <span class="badge" data-i18n="projects.tags.design">Design</span>
-          </div>
-          <span class="project-link" data-i18n="projects.cta.view">View →</span>
+        <h3 data-i18n="projects.items.router.title">Adaptive Model Router</h3>
+        <p class="project-desc" data-i18n="projects.items.router.desc">面向任务的 TypeScript 模型路由 SDK，先按约束筛选，再综合信号排序。仓库说明包含 7 个提供商适配、失败回退与调用追踪面板，让路由选择有据可查。</p>
+        <p class="project-desc" data-i18n="projects.items.router.details">从基础路由逐步扩展到评测门禁、语义缓存、人在环路由学习，以及可选的自托管团队控制面。</p>
+        <p class="project-note" data-i18n="projects.items.router.note">路由决策应当能解释，降级应当被记录。核心 SDK 保持零运行时依赖，团队控制面按需自托管。</p>
+        <div class="project-links">
+          <a href="https://github.com/guangyang1206/adaptive-model-router" target="_blank" rel="noopener noreferrer" data-i18n="projects.cta.repo">查看 GitHub 仓库 →</a>
         </div>
-      </div>
-    </a>
+      </article>
 
-    <!-- Placeholder project -->
-    <div class="card project-card scroll-reveal" style="opacity:0.6;pointer-events:none">
-      <div class="project-thumb" style="background:var(--color-bg-subtle)">🚧</div>
-      <div class="project-body">
-        <h3 data-i18n="projects.items.comingSoon.title">Coming Soon</h3>
-        <p class="project-desc" data-i18n="projects.items.comingSoon.desc">
-          More projects are on the way. Stay tuned for new experiments and builds.
-        </p>
-        <div class="project-meta">
-          <div class="tag-list">
-            <span class="badge" style="background:var(--color-bg-subtle);color:var(--color-text-muted)" data-i18n="projects.tags.upcoming">Upcoming</span>
-          </div>
-          <span class="project-status" style="color:var(--color-text-faint)" data-i18n="projects.items.comingSoon.status">TBD</span>
+      <article class="card project-card">
+        <div class="project-top">
+          <span class="project-number" aria-hidden="true" data-i18n="projects.items.compass.number">02</span>
+          <span class="badge" data-i18n="projects.items.compass.status">实验项目 · MIT</span>
         </div>
-      </div>
+        <h3 data-i18n="projects.items.compass.title">知微 · Topic Compass</h3>
+        <p class="project-desc" data-i18n="projects.items.compass.desc">围绕选题评分与多平台发布分析的实验项目。尝试把内容判断和发布后的观察整理成可以讨论、可以复查的依据。</p>
+        <p class="project-note" data-i18n="projects.items.compass.note">作为内容工具的辅助探索展示，不承诺流量增长或其他未经验证的量化收益。</p>
+        <div class="project-links">
+          <a href="https://github.com/guangyang1206/zhiwei-topic-compass" target="_blank" rel="noopener noreferrer" data-i18n="projects.cta.repo">查看 GitHub 仓库 →</a>
+        </div>
+      </article>
     </div>
+  </section>
 
-  </div>
+  <section id="skills" class="project-section" aria-labelledby="skills-heading">
+    <h2 id="skills-heading" data-i18n="projects.sections.skills.title">技能笔记与内容工作流</h2>
+    <p data-i18n="projects.sections.skills.desc">把实践整理成可复用的方法，明确区分公开笔记、写作规范与可安装的软件包。</p>
+    <div class="project-grid">
+      <article class="card project-card">
+        <div class="project-top">
+          <span class="project-number" aria-hidden="true" data-i18n="projects.items.sanitize.number">03</span>
+          <span class="badge" data-i18n="projects.items.sanitize.status">公开技能笔记 · 许可待补齐</span>
+        </div>
+        <h3 data-i18n="projects.items.sanitize.title">Git 历史脱敏笔记</h3>
+        <p class="project-desc" data-i18n="projects.items.sanitize.desc">公开的 git-history-sanitize / SKILL.md，记录 Git 历史脱敏的处理方法。尚未提供独立 LICENSE，应先确认许可，不作为可直接安装的开源包推荐。</p>
+        <p class="project-note" data-i18n="projects.items.sanitize.note">历史脱敏涉及破坏性重写，必须先备份并经人工确认。泄露的凭据需另行轮换；重写不能保证清除远端、缓存或他人持有的副本。</p>
+        <div class="project-links">
+          <a href="https://github.com/guangyang1206/yeranyang-cn/tree/main/skills/git-history-sanitize" target="_blank" rel="noopener noreferrer" data-i18n="projects.cta.skillNote">阅读公开技能笔记 →</a>
+        </div>
+      </article>
+
+      <article class="card project-card">
+        <div class="project-top">
+          <span class="project-number" aria-hidden="true" data-i18n="projects.items.workflow.number">04</span>
+          <span class="badge" data-i18n="projects.items.workflow.status">公开规范 · 持续整理</span>
+        </div>
+        <h3 data-i18n="projects.items.workflow.title">AI 辅助内容工作流</h3>
+        <p class="project-desc" data-i18n="projects.items.workflow.desc">把技术写作的经验沉淀在公开内容规范与实践文章中，说明 AI 如何参与公众号写作。方法仍在持续整理，规范不等同于已经打包的 Skill。</p>
+        <p class="project-note" data-i18n="projects.items.workflow.note">可查来源是 CONTENT_STANDARD.md 与《我是怎么用 AI 写公众号的》，而不是一个已发布的安装包。</p>
+        <div class="project-links">
+          <a href="https://github.com/guangyang1206/yeranyang-cn/blob/main/CONTENT_STANDARD.md" target="_blank" rel="noopener noreferrer" data-i18n="projects.cta.standard">阅读内容规范 →</a>
+          <a href="https://yeranyang.cn/articles/ai/2026-09-16_how-we-write-wechat-with-ai/article-full.html" target="_blank" rel="noopener noreferrer" data-i18n="projects.cta.workflowArticle">阅读实践文章（中文）→</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="open-ground" class="project-section" aria-labelledby="open-ground-heading">
+    <h2 id="open-ground-heading" data-i18n="projects.sections.ground.title">下一步：可验证的中文数据</h2>
+    <p data-i18n="projects.sections.ground.desc">先把任务与证据讲清楚，再讨论模型的答案。</p>
+    <article class="card project-card project-plan">
+      <div class="project-top">
+        <span class="project-number" aria-hidden="true" data-i18n="projects.items.ground.number">05</span>
+        <span class="badge" data-i18n="projects.items.ground.status">筹备中 · 文档先行</span>
+      </div>
+      <h3 data-i18n="projects.items.ground.title">Open Ground（暂定名）</h3>
+      <p class="project-desc" data-i18n="projects.items.ground.desc">一个中文可验证数据与评测计划。希望用「任务 + 证据 + 答案 + 评分标准」组织材料，为通往 AGI 的探索贡献可复查的基础工作，而不是再做一个排行榜。</p>
+      <ul>
+        <li data-i18n="projects.items.ground.production">拟用国产开源权重模型辅助生产，不绑定厂商；材料需经过人工审核，并保留可追溯的证据链。</li>
+        <li data-i18n="projects.items.ground.separation">计划将训练材料与评测材料分离，避免用同一批数据同时训练和证明效果。</li>
+        <li data-i18n="projects.items.ground.license">在整理与发布前审查来源、模型和材料的许可，不把可访问等同于可自由再分发。</li>
+      </ul>
+      <p class="project-note" data-i18n="projects.items.ground.note">目前处于文档与方法准备阶段，尚未发布题集或评测结果。计划把数据、评分规则与工具逐步公开，让愿意参与的人都有可以着手的小任务。</p>
+    </article>
+  </section>
+
+  <section class="project-section" aria-labelledby="early-heading">
+    <h2 id="early-heading" data-i18n="projects.sections.early.title">早期实验</h2>
+    <p data-i18n="projects.sections.early.desc">保留起点与当时的设计取舍，作为持续学习的记录。</p>
+    <div class="project-grid">
+      <article class="card project-card">
+        <div class="project-top">
+          <span class="project-number" aria-hidden="true" data-i18n="projects.items.aiExplainer.number">06</span>
+          <span class="badge" data-i18n="projects.items.aiExplainer.status">早期实验 · AI 科普</span>
+        </div>
+        <h3 data-i18n="projects.items.aiExplainer.title">AI 科普 · Explainer</h3>
+        <p class="project-desc" data-i18n="projects.items.aiExplainer.desc">一个交互式 AI 科普页面，用清晰的可视化和直白的语言，把复杂概念讲明白。</p>
+        <div class="project-links">
+          <a href="/projects/ai-explainer/" data-i18n="projects.cta.view">查看项目 →</a>
+        </div>
+      </article>
+      <article class="card project-card">
+        <div class="project-top">
+          <span class="project-number" aria-hidden="true" data-i18n="projects.items.personalPortal.number">07</span>
+          <span class="badge" data-i18n="projects.items.personalPortal.status">早期实验 · 静态站点</span>
+        </div>
+        <h3 data-i18n="projects.items.personalPortal.title">个人门户网站</h3>
+        <p class="project-desc" data-i18n="projects.items.personalPortal.desc">就是你正在浏览的这个站——一个手工编写的静态个人门户，设计灵感来自 Vercel。不用框架，只有 HTML/CSS/JS。</p>
+        <div class="project-links">
+          <a href="/projects/personal-portal/" data-i18n="projects.cta.view">查看项目 →</a>
+        </div>
+      </article>
+    </div>
+  </section>
 </main>
 
-<!-- Shared footer partial -->
 <div data-include="/assets/partials/footer.html"></div>
 
 </body>
