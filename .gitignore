@@ -22,6 +22,7 @@ Desktop.ini
 # Node (in case of future tooling)
 node_modules/
 package-lock.json
+!/package-lock.json
 !demos/model-router/package-lock.json
 npm-debug.log*
 yarn-error.log*
