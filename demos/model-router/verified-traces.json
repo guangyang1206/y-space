@@ -1,0 +1,137 @@
+{
+  "sourceCommit": "32ef6ed9de87832bdbd2cd932d5e6d3af987fab1",
+  "simulation": true,
+  "networkCalls": false,
+  "modelIdsAreFictional": true,
+  "cacheConfigured": false,
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "Plan a change that can use a tool."
+      }
+    ],
+    "tools": [
+      {}
+    ],
+    "route": {
+      "task": "plan",
+      "quality": "balanced",
+      "explain": true
+    },
+    "stream": false
+  },
+  "candidateOrder": [
+    {
+      "modelId": "demo/primary",
+      "skipped": false
+    },
+    {
+      "modelId": "demo/fallback",
+      "skipped": false
+    },
+    {
+      "modelId": "demo/no-tools",
+      "skipped": true,
+      "skippedReason": "missing capability: tool-calling"
+    }
+  ],
+  "cases": {
+    "success": {
+      "status": "success",
+      "chosenModel": "demo/primary",
+      "attempts": [
+        {
+          "attemptNo": 1,
+          "modelId": "demo/primary",
+          "status": "success"
+        }
+      ],
+      "notes": []
+    },
+    "fallback": {
+      "status": "fallback_success",
+      "chosenModel": "demo/fallback",
+      "attempts": [
+        {
+          "attemptNo": 1,
+          "modelId": "demo/primary",
+          "status": "failed",
+          "errorCode": "AR_PROVIDER_TIMEOUT",
+          "errorType": "retryable"
+        },
+        {
+          "attemptNo": 2,
+          "modelId": "demo/fallback",
+          "status": "success"
+        }
+      ],
+      "notes": []
+    },
+    "final": {
+      "status": "failed",
+      "chosenModel": null,
+      "attempts": [
+        {
+          "attemptNo": 1,
+          "modelId": "demo/primary",
+          "status": "failed",
+          "errorCode": "AR_PROVIDER_AUTH_FAILED",
+          "errorType": "final"
+        }
+      ],
+      "notes": []
+    },
+    "exhausted": {
+      "status": "failed",
+      "chosenModel": null,
+      "attempts": [
+        {
+          "attemptNo": 1,
+          "modelId": "demo/primary",
+          "status": "failed",
+          "errorCode": "AR_PROVIDER_TIMEOUT",
+          "errorType": "retryable"
+        },
+        {
+          "attemptNo": 2,
+          "modelId": "demo/fallback",
+          "status": "failed",
+          "errorCode": "AR_PROVIDER_TIMEOUT",
+          "errorType": "retryable"
+        }
+      ],
+      "notes": []
+    },
+    "stream": {
+      "status": "failed",
+      "chosenModel": null,
+      "attempts": [
+        {
+          "attemptNo": 1,
+          "modelId": "demo/primary",
+          "status": "failed",
+          "errorCode": "AR_PROVIDER_TIMEOUT",
+          "errorType": "retryable"
+        }
+      ],
+      "notes": [
+        "fallback disabled: stream mode"
+      ]
+    },
+    "noCandidate": {
+      "status": "failed",
+      "chosenModel": null,
+      "attempts": [
+        {
+          "attemptNo": 1,
+          "modelId": "none",
+          "status": "skipped",
+          "errorCode": "AR_NO_CANDIDATE"
+        }
+      ],
+      "notes": []
+    }
+  },
+  "note": "Routing logic executed against SDK source with static providers. Not live model performance, cost, latency, or quality data."
+}

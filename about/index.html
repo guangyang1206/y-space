@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title data-i18n="about.meta.title">About — YSpace</title>
-  <meta name="description" content="About me — background, interests, and what I'm up to." data-i18n="about.meta.description" data-i18n-attr="content">
-  <script src="/assets/js/head-boot.js?v=20260502"></script>
+  <title data-i18n="about.meta.title">关于 — YSpace</title>
+  <meta name="description" content="杨光，全栈开发者。深耕技术与内容，持续学习 AI，用开源工具、可复用方法与可靠中文数据贡献具体工作。" data-i18n="about.meta.description" data-i18n-attr="content">
+  <script src="/assets/js/head-boot.js?v=20261210"></script>
   <style>
     .about-layout {
       display: grid;
-      grid-template-columns: 280px 1fr;
+      grid-template-columns: 280px minmax(0, 1fr);
       gap: var(--sp-8);
       margin-top: var(--sp-6);
     }
@@ -64,6 +64,7 @@
     }
     .social-links a:hover { color: var(--color-text); }
 
+    .about-content { min-width: 0; overflow-wrap: anywhere; }
     .about-content h2 {
       font-size: 1.375rem;
       font-weight: 600;
@@ -85,7 +86,7 @@
 
     .interest-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
       gap: var(--sp-3);
       margin-top: var(--sp-3);
     }
@@ -95,11 +96,18 @@
       align-items: flex-start;
       gap: var(--sp-3);
     }
+    .interest-item:hover {
+      transform: none;
+      box-shadow: var(--shadow-card);
+    }
     .interest-item .icon {
-      font-size: 1.25rem;
-      line-height: 1;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--color-accent-text);
+      line-height: 1.8;
       flex-shrink: 0;
     }
+    .interest-item > div { min-width: 0; }
     .interest-item strong {
       display: block;
       font-size: 0.9375rem;
@@ -133,35 +141,35 @@
 
 <main class="site-main">
   <section class="page-hero">
-    <p class="section-label anim-in" data-i18n="about.hero.kicker">About</p>
-    <h1 class="section-title anim-in" data-i18n="about.hero.title">A little about me</h1>
-    <p class="section-desc anim-in" data-i18n="about.hero.desc">Developer, tinkerer, lifelong learner — here's the short version.</p>
+    <p class="section-label anim-in" data-i18n="about.hero.kicker">关于</p>
+    <h1 class="section-title anim-in" data-i18n="about.hero.title">简单介绍一下我</h1>
+    <p class="section-desc anim-in" data-i18n="about.hero.desc">全栈开发者，深耕技术与内容，持续学习 AI，也始终喜欢刨根问底。</p>
   </section>
 
   <div class="about-layout">
     <!-- Sidebar -->
     <aside class="about-sidebar anim-in">
       <div class="avatar-container">
-        <img src="/assets/images/avatar.png" alt="Portrait of YANG Guang" width="240" height="240" loading="lazy" decoding="async">
+        <img src="/assets/images/avatar.png" alt="杨光的头像" data-i18n="about.avatar" data-i18n-attr="alt" width="240" height="240" loading="lazy" decoding="async">
       </div>
       <dl class="sidebar-info">
-        <dt data-i18n="about.sidebar.location.label">Location</dt>
-        <dd data-i18n="about.sidebar.location.value">Mostly on Earth</dd>
-        <dt data-i18n="about.sidebar.focus.label">Focus</dt>
-        <dd data-i18n="about.sidebar.focus.value">AI · Full-stack Development</dd>
-        <dt data-i18n="about.sidebar.education.label">Education</dt>
-        <dd data-i18n="about.sidebar.education.value">M.Sc. · Mostly self-taught</dd>
-        <dt data-i18n="about.sidebar.status.label">Status</dt>
-        <dd><span class="badge badge--green" data-i18n="about.sidebar.status.value">Deep seeking</span></dd>
+        <dt data-i18n="about.sidebar.location.label">位置</dt>
+        <dd data-i18n="about.sidebar.location.value">大多数时候在地球上</dd>
+        <dt data-i18n="about.sidebar.focus.label">方向</dt>
+        <dd data-i18n="about.sidebar.focus.value">全栈开发 · AI · 内容</dd>
+        <dt data-i18n="about.sidebar.education.label">教育背景</dt>
+        <dd data-i18n="about.sidebar.education.value">硕士 · 大部分靠自学</dd>
+        <dt data-i18n="about.sidebar.status.label">状态</dt>
+        <dd><span class="badge" data-i18n="about.sidebar.status.value">持续学习，动手验证</span></dd>
       </dl>
       <div class="social-links">
         <a href="https://github.com/guangyang1206" target="_blank" rel="noopener" aria-label="GitHub" data-i18n="about.social.github" data-i18n-attr="aria-label">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
         </a>
-        <a href="mailto:guangyang1206@hotmail.com" aria-label="Email" data-i18n="about.social.email" data-i18n-attr="aria-label">
+        <a href="mailto:guangyang1206@hotmail.com" aria-label="邮箱" data-i18n="about.social.email" data-i18n-attr="aria-label">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
         </a>
-        <a href="https://x.com/guangyang1206" target="_blank" rel="noopener" aria-label="X (Twitter)" data-i18n="about.social.x" data-i18n-attr="aria-label">
+        <a href="https://x.com/guangyang1206" target="_blank" rel="noopener" aria-label="X（Twitter）" data-i18n="about.social.x" data-i18n-attr="aria-label">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
         </a>
       </div>
@@ -169,46 +177,42 @@
 
     <!-- Content -->
     <div class="about-content">
-      <h2 class="scroll-reveal" data-i18n="about.who.heading">Who I am</h2>
-      <p class="scroll-reveal" data-i18n="about.who.p1">
-        Hi, I'm Yang Guang — a developer who enjoys building things that live on the web. Whether it's a web app, a small CLI tool, or an AI experiment, if it involves code I'm probably curious about it.
-      </p>
-      <p class="scroll-reveal" data-i18n="about.who.p2">
-        I come from a full-stack background, and these days I spend most of my time around AI — building LLM-powered apps and knowledge-base Q&amp;A experiments. Along the way I've also shipped corporate sites, content platforms, and data products, often moving things forward through collaboration. What I really care about isn't just the code — it's how content flows, how ideas travel, and how AI can actually fit into the way teams work day to day.
-      </p>
-      <p class="scroll-reveal" data-i18n="about.who.p3">
-        I started with curiosity and a text editor. That curiosity has slowly grown into a quiet appreciation for clean architecture, thoughtful design, and making technology feel a bit more human.
-      </p>
+      <h2 class="scroll-reveal" data-i18n="about.who.heading">我是谁</h2>
+      <p class="scroll-reveal" data-i18n="about.who.p1">你好，我是杨光，一名全栈开发者。我长期在技术与内容之间做事，喜欢研究问题，也喜欢把想法做成可以使用、可以解释的小工具。</p>
+      <p class="scroll-reveal" data-i18n="about.who.p2">我持续学习 AI，从模型路由、编码工具到内容工作流，一边尝试，一边记录。我喜欢把问题拆小，用代码、证据和清楚的文字验证自己的理解，再把有用的经验分享出来。</p>
+      <p class="scroll-reveal" data-i18n="about.who.p3">我希望用开源工具、可复用的方法和可靠的中文数据，为通往 AGI 的探索贡献具体工作。不急于给所有问题一个答案，更愿意在持续学习中，一点点把事情做扎实。</p>
 
-      <h2 class="scroll-reveal" data-i18n="about.doing.heading">What I do</h2>
-      <p class="scroll-reveal" data-i18n="about.doing.p1">
-        I build full-stack applications, explore AI tooling, and write down what I learn along the way. These days I'm focused on making complex ideas easier to understand — through small tools, clear writing, and honest examples.
-      </p>
+      <h2 class="scroll-reveal" data-i18n="about.doing.heading">在做什么</h2>
+      <p class="scroll-reveal" data-i18n="about.doing.p1">目前在整理公开项目、技能笔记和 AI 辅助写作的方法，也在筹备中文可验证数据与评测计划。已经做的、正在整理的和尚未开始验证的，会分别说明，不把计划写成成果。</p>
 
-      <h2 class="scroll-reveal" data-i18n="about.interests.heading">Interests</h2>
+      <h2 class="scroll-reveal" data-i18n="about.interests.heading">兴趣</h2>
       <div class="interest-grid">
         <div class="card interest-item scroll-reveal">
-          <span class="icon">🧠</span>
-          <div><strong data-i18n="about.interests.ai.title">AI & Machine Learning</strong><span data-i18n="about.interests.ai.desc">Making AI easier to understand</span></div>
+          <span class="icon" aria-hidden="true" data-i18n="about.interests.ai.number">01</span>
+          <div><strong data-i18n="about.interests.ai.title">AI 与机器学习</strong><span data-i18n="about.interests.ai.desc">持续学习，动手验证</span></div>
         </div>
         <div class="card interest-item scroll-reveal">
-          <span class="icon">🎨</span>
-          <div><strong data-i18n="about.interests.design.title">Design Systems</strong><span data-i18n="about.interests.design.desc">Where code meets craft</span></div>
+          <span class="icon" aria-hidden="true" data-i18n="about.interests.design.number">02</span>
+          <div><strong data-i18n="about.interests.design.title">设计系统</strong><span data-i18n="about.interests.design.desc">代码与审美的交汇处</span></div>
         </div>
         <div class="card interest-item scroll-reveal">
-          <span class="icon">📝</span>
-          <div><strong data-i18n="about.interests.writing.title">Technical Writing</strong><span data-i18n="about.interests.writing.desc">Plain words for complex ideas</span></div>
+          <span class="icon" aria-hidden="true" data-i18n="about.interests.writing.number">03</span>
+          <div><strong data-i18n="about.interests.writing.title">技术写作</strong><span data-i18n="about.interests.writing.desc">用朴素的语言讲复杂的事</span></div>
         </div>
         <div class="card interest-item scroll-reveal">
-          <span class="icon">🛠️</span>
-          <div><strong data-i18n="about.interests.oss.title">Open Source</strong><span data-i18n="about.interests.oss.desc">Building in the open</span></div>
+          <span class="icon" aria-hidden="true" data-i18n="about.interests.oss.number">04</span>
+          <div><strong data-i18n="about.interests.oss.title">开源与可复用方法</strong><span data-i18n="about.interests.oss.desc">公开记录，注明边界</span></div>
         </div>
       </div>
 
-      <h2 class="scroll-reveal" data-i18n="about.site.heading">About this site</h2>
+      <h2 class="scroll-reveal" data-i18n="about.site.heading">关于这个站点</h2>
       <p class="scroll-reveal">
-        <span data-i18n="about.site.p1">This site is a static, hand-crafted portal — plain HTML, CSS, and JavaScript, with no frameworks or build tools. It's meant to stay fast, light, and easy to host almost anywhere. The design language borrows from</span>
-        <a href="https://github.com/VoltAgent/awesome-design-md" target="_blank" rel="noopener" data-i18n="about.site.p1_link">awesome-design-md</a><span data-i18n="about.site.p1_tail">, and leans on the spirit of Vercel's visual system.</span>
+        <span data-i18n="about.site.p1">这是一个手工编写的静态站点，使用 HTML、CSS 和 JavaScript，保持结构简单、便于维护。设计语言借鉴自</span>
+        <a href="https://github.com/VoltAgent/awesome-design-md" target="_blank" rel="noopener" data-i18n="about.site.p1_link">awesome-design-md</a><span data-i18n="about.site.p1_tail">，整体气质接近 Vercel 的视觉系统。</span>
+      </p>
+      <p class="scroll-reveal">
+        <span data-i18n="about.site.stations">YSpace 是个人介绍、项目与精选文章的入口；技术文章全文维护在另一个站点</span>
+        <a href="https://yeranyang.cn" target="_blank" rel="noopener noreferrer" data-i18n="about.site.writingLink">yeranyang.cn（中文写作）</a><span data-i18n="about.site.stationsTail">。两站分工不同，这里不重复转载全文。</span>
       </p>
     </div>
   </div>

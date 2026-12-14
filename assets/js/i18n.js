@@ -174,6 +174,19 @@
     updateSwitcherState(lang);
     return fetchDict(lang).then((dict) => {
       applyDict(dict);
+      const description = document.querySelector('meta[name="description"]');
+      ['og:title', 'twitter:title'].forEach((name) => {
+        const meta = document.querySelector('meta[property="' + name + '"], meta[name="' + name + '"]');
+        if (meta) meta.content = document.title;
+      });
+      ['og:description', 'twitter:description'].forEach((name) => {
+        const meta = document.querySelector('meta[property="' + name + '"], meta[name="' + name + '"]');
+        if (meta && description) meta.content = description.content;
+      });
+      const locale = document.querySelector('meta[property="og:locale"]');
+      const alternate = document.querySelector('meta[property="og:locale:alternate"]');
+      if (locale) locale.content = lang === 'zh' ? 'zh_CN' : 'en_US';
+      if (alternate) alternate.content = lang === 'zh' ? 'en_US' : 'zh_CN';
       window.__i18n.current = lang;
       window.dispatchEvent(new CustomEvent('i18n:changed', { detail: { lang, dict } }));
     }).catch((err) => {

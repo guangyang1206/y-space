@@ -1,0 +1,16 @@
+{
+  "name": "yspace-router-flow-study",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "render:zh": "node render.mjs zh",
+    "render:en": "node render.mjs en",
+    "check": "hyperframes lint composition-zh.html --json && hyperframes lint composition-en.html --json"
+  },
+  "dependencies": {
+    "ffmpeg-static": "5.3.0",
+    "ffprobe-static": "3.1.0",
+    "hyperframes": "0.10.30"
+  }
+}
