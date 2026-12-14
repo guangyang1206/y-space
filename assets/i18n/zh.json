@@ -402,7 +402,7 @@
     "sections": {
       "selected": {
         "title": "精选文章",
-        "desc": "以下五篇均已在 yeranyang.cn 发布，按原始发布日期倒序排列。原文为中文，本站只提供摘要与原文链接。"
+        "desc": "以下五篇均已在 yeranyang.cn 发布，按原始发布日期倒序排列。本站提供中英文标题与摘要，链接指向中文原文。"
       },
       "archive": {
         "title": "站内文章与早期记录",
@@ -415,7 +415,7 @@
       "early": "来源：YSpace · 早期记录"
     },
     "language": {
-      "chinese": "中文文章"
+      "chinese": "中文原文"
     },
     "cta": {
       "original": "阅读原文 ↗",

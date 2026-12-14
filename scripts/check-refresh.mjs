@@ -32,9 +32,34 @@ assert.equal(links.length, 5, 'Expected five curated external articles');
 assert.equal(new Set(links).size, 5, 'Curated articles must be unique');
 const dates = [...blog.matchAll(/datetime="(\d{4}-\d{2}-\d{2})"/g)].map(match => match[1]).slice(0, 5);
 assert.deepEqual(dates, [...dates].sort().reverse(), 'Curated dates must be descending');
-for (const key of ['php', 'workflow', 'token', 'agents', 'deploy']) {
-  assert.equal(get(dictionaries[0], `blog.posts.${key}.title`), get(dictionaries[1], `blog.posts.${key}.title`), 'Original Chinese titles must be preserved');
+// Original-language metadata must not prevent localized display titles.
+const postKeys = Object.keys(dictionaries[0].blog.posts);
+for (const key of postKeys) {
+  const zhTitle = get(dictionaries[0], `blog.posts.${key}.title`);
+  const enTitle = get(dictionaries[1], `blog.posts.${key}.title`);
+  assert.match(zhTitle, /\p{Script=Han}/u, `${key}: Chinese title missing`);
+  assert.equal(typeof enTitle, 'string', `${key}: English title missing`);
+  assert.ok(enTitle.trim(), `${key}: English title empty`);
+  assert.notEqual(enTitle, zhTitle, `${key}: English title must be translated`);
+  assert.doesNotMatch(enTitle, /\p{Script=Han}/u, `${key}: Chinese-only title in English dictionary`);
 }
+function checkPostHeading(attributes, fallback, file) {
+  const key = attributes.match(/data-i18n="(blog\.posts\.[^.]+\.title)"/)?.[1];
+  assert.ok(key, `${file}: article heading needs a shared translation key`);
+  assert.doesNotMatch(attributes, /\blang\s*=/i, `${file}: translated heading must inherit page language`);
+  assert.equal(fallback, get(dictionaries[0], key), `${file}: preserve original Chinese fallback`);
+  return key;
+}
+const blogHeadings = [...blog.matchAll(/<h3\b([^>]*)>([^<]*)<\/h3>/g)];
+assert.equal(blogHeadings.length, postKeys.length, 'Every Blog article needs a localized heading');
+const blogTitleKeys = blogHeadings.map(([, attributes, fallback]) => checkPostHeading(attributes, fallback, 'blog/index.html'));
+assert.deepEqual([...blogTitleKeys].sort(), postKeys.map(key => `blog.posts.${key}.title`).sort());
+const homeHeadings = [...read('index.html').matchAll(/<a\b[^>]*class="writing-item"[^>]*>[\s\S]*?<h3\b([^>]*)>([^<]*)<\/h3>/g)];
+assert.equal(homeHeadings.length, 3, 'Expected three homepage article links');
+const homeTitleKeys = homeHeadings.map(([, attributes, fallback]) => checkPostHeading(attributes, fallback, 'index.html'));
+assert.deepEqual(homeTitleKeys, ['php', 'workflow', 'deploy'].map(key => `blog.posts.${key}.title`));
+assert.match(dictionaries[0].blog.language.chinese, /中文/);
+assert.match(dictionaries[1].blog.language.chinese, /Chinese/);
 const project = read('projects/index.html');
 assert.match(project, /id="skills"/);
 assert.match(project, /id="open-ground"/);
@@ -58,4 +83,4 @@ function scan(dir) {
   }
 }
 scan('.');
-console.log(`PASS: ${pages.length} updated pages, ${translations} bilingual bindings, local links and IDs, 5 curated articles, original titles/dates, honest project links, vendored Three.js integrity, inherited translations.`);
+console.log(`PASS: ${pages.length} updated pages, ${translations} bilingual bindings, local links and IDs, 5 curated articles, 7 bilingual Blog titles, 3 shared homepage titles, Chinese fallbacks/dates, original-language labels, honest project links, vendored Three.js integrity, inherited translations.`);

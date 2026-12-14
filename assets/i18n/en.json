@@ -402,7 +402,7 @@
     "sections": {
       "selected": {
         "title": "Selected articles",
-        "desc": "All five articles are published on yeranyang.cn, newest first by original publication date. The full texts are in Chinese; this page provides summaries and links, not English editions."
+        "desc": "Five articles from yeranyang.cn, newest first by original publication date. Titles and summaries are available in both Chinese and English; the links lead to the Chinese originals."
       },
       "archive": {
         "title": "On-site articles & early notes",
@@ -415,7 +415,7 @@
       "early": "Source: YSpace · Early note"
     },
     "language": {
-      "chinese": "Chinese-language article"
+      "chinese": "Chinese original"
     },
     "cta": {
       "original": "Read original ↗",
@@ -424,27 +424,27 @@
     "posts": {
       "php": {
         "date": "2026-10-28",
-        "title": "从 PHP 安全事件说起：网站背后的信任与维护",
+        "title": "A PHP Security Incident: Trust and Maintenance Behind Websites",
         "desc": "A PHP security incident as a starting point for thinking about dependencies, trust, and the long-term responsibility of maintaining a website."
       },
       "workflow": {
         "date": "2026-09-16",
-        "title": "我是怎么用 AI 写公众号的",
+        "title": "How I Use AI to Write for My WeChat Official Account",
         "desc": "A practical account of writing for a WeChat Official Account with AI, bringing together the workflow, human judgment, and public writing standards."
       },
       "token": {
         "date": "2026-05-26",
-        "title": "从流量经济到 Token 经济：AI 正在重写产品和商业常识 — 5 个反共识",
+        "title": "From the Traffic Economy to the Token Economy: Five Contrarian Views on How AI Is Rewriting Product and Business Assumptions",
         "desc": "Five counterintuitive perspectives on how the shift from traffic to tokens challenges familiar assumptions about products and business."
       },
       "agents": {
         "date": "2026-05-17",
-        "title": "AI 编码 Agent 终端战争",
+        "title": "The Terminal Wars of AI Coding Agents",
         "desc": "An observation of terminal-based AI coding agents and how they are changing the way developers work with their tools."
       },
       "deploy": {
         "date": "2026-05-03",
-        "title": "部署静态网站踩坑实录",
+        "title": "Deploying a Static Website: Pitfalls and Lessons Learned",
         "desc": "Problems and lessons from deploying a static website, documenting the engineering details behind an apparently simple launch."
       },
       "accessControl": {

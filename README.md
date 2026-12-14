@@ -13,6 +13,8 @@ Design system inspired by [awesome-design-md](https://github.com/VoltAgent/aweso
 - Accessible navigation (ARIA labels, keyboard support)
 - A locally hosted, pinned Three.js 0.180.0 point cloud with a static SVG fallback; reduced-motion and data-saving preferences skip the module, and rendering pauses offscreen or in the background
 - Bilingual project descriptions, explicitly labeled research plans, and curated links to original Chinese technical articles on yeranyang.cn
+- 首页与 Blog 的文章标题、摘要均随语言切换；中文保留原标题，英文显示译题。正文链接仍标明原文语言，译题不代表已有英文全文。
+- Article titles and summaries on the homepage and Blog follow the selected language: original titles in Chinese, translated titles in English. Links retain the original-language label; translated titles do not imply English full-text editions.
 
 ## Structure
 
