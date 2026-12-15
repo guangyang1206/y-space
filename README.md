@@ -29,17 +29,24 @@ Design system inspired by [awesome-design-md](https://github.com/VoltAgent/aweso
 /blog/launching-a-personal-portal/ → Sample Article
 ```
 
-## Deploy
+## Workflow and deployment / 协作与发布
 
-Copy the entire `my-space/` folder to any static file server:
+`master` 是唯一集成主分支。改动使用短期分支，经 PR 审查和检查后合并；正式发布需单独确认，
+只发布已合入 `master` 的确定提交。不维护长期 `develop`，不先上线工作分支再补合并。
 
-```bash
-# Nginx example
-cp -r my-space/ /var/www/my-space
-# Point Nginx root to /var/www/my-space
-```
+Use short-lived branches and reviewed PRs into `master`. Production releases require
+separate approval and must use a verified commit already merged into `master`.
+No permanent `develop` or branch-first production releases.
 
-Or serve locally for development:
+完整分支规范、检查要求、发布白名单、备份和回退约定见 [CONTRIBUTING.md](./CONTRIBUTING.md)。
+不要把开发工作区整体复制到生产。发布入口只接受已检查的干净 `master` 提交，使用静态白名单、
+备份、原子切换和失败回退。GitHub 自动检查仅校验，不部署；远端分支保护须另行配置。
+
+See [CONTRIBUTING.md](./CONTRIBUTING.md) for the branch policy and release checklist.
+The release entry point uses a checked, clean `master` commit, a static-file
+allowlist, verified backup, atomic switch, and rollback on failed verification.
+GitHub checks validate only; they do not deploy or configure branch protection.
+Serve locally for development:
 
 ```bash
 cd my-space
@@ -56,13 +63,16 @@ python3 -m http.server 8080
 ## Quality
 
 The site is linted with HTMLHint, Stylelint, ESLint, and a tiny custom
-JSON validator. Lint runs **automatically before every deploy** — see
-[CONTRIBUTING.md](./CONTRIBUTING.md) for setup and conventions.
+JSON validator. Run all checks below before merging or releasing. Release tests
+use isolated fixtures and mocked network operations, never production credentials.
+See [CONTRIBUTING.md](./CONTRIBUTING.md) for setup, review, and release requirements.
 
 ```bash
-npm install   # one-time
+# Node.js 22 and Python 3.10+ for validation/release tooling.
+npm ci --ignore-scripts --no-audit --no-fund
 npm run lint           # JSON, HTML, CSS and JS
 npm run check:refresh  # bilingual keys, curated links/dates, status boundaries and vendor integrity
+npm run test:release   # packaging, preflight, failure handling and rollback
 ```
 
 ## 模型路由演示 / Model-routing study
