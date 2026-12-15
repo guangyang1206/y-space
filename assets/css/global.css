@@ -121,6 +121,40 @@ img { max-width: 100%; height: auto; display: block; }
   color: #fff;
 }
 
+.i18n-load-error {
+  position: fixed;
+  inset: auto var(--sp-4) var(--sp-4);
+  z-index: 200;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-4);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--r-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 14px;
+}
+
+.i18n-load-error[hidden] { display: none; }
+
+.i18n-load-error button {
+  padding: var(--sp-2) var(--sp-3);
+  min-height: 44px;
+  border: 1px solid var(--color-accent-text);
+  border-radius: var(--r-sm);
+  background: var(--color-surface);
+  color: var(--color-accent-text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.i18n-load-error button:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
 /* =====================================================
    Layout — Site Shell
    ===================================================== */

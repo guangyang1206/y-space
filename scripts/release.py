@@ -130,6 +130,7 @@ def preflight(commit):
     command(['npm', 'ls', '--depth=0'])
     command(['npm', 'run', 'lint'])
     command(['npm', 'run', 'check:refresh'])
+    command(['npm', 'run', 'test:i18n'])
     command([sys.executable, '-B', '-m', 'unittest', 'discover', '-s', 'scripts', '-p', 'test_release.py'])
     check_worktree(commit)
     check_origin(commit)

@@ -204,7 +204,7 @@ class RepositoryTests(unittest.TestCase):
         args = argparse.Namespace(commit=self.commit, confirm_production=True,
                                   ssh_key='/no-key-content-read')
         real_command = release.command
-        gates = (['npm', 'ls', '--depth=0'], ['npm', 'run', 'check:refresh'],
+        gates = (['npm', 'ls', '--depth=0'], ['npm', 'run', 'check:refresh'], ['npm', 'run', 'test:i18n'],
                  [sys.executable, '-B', '-m', 'unittest', 'discover', '-s', 'scripts', '-p', 'test_release.py'])
         for failing in gates:
             def execute(arguments, **kwargs):
@@ -256,6 +256,7 @@ class RepositoryTests(unittest.TestCase):
         committed_helper = self.run_git('show', self.commit + ':scripts/release_remote.py')
         self.assertTrue(kwargs['input'].startswith(committed_helper))
         self.assertIn(['npm', 'run', 'check:refresh'], [item[0] for item in commands])
+        self.assertIn(['npm', 'run', 'test:i18n'], [item[0] for item in commands])
         self.assertIn([sys.executable, '-B', '-m', 'unittest', 'discover', '-s', 'scripts', '-p', 'test_release.py'],
                       [item[0] for item in commands])
 

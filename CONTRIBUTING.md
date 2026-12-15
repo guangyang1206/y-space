@@ -48,7 +48,7 @@ git switch -c fix/resume-copy
 ### Review and merge / 审查与合并
 
 1. 提交 PR 到 `master`，说明改动目的、文件范围、中英文影响、检查结果和发布/回退注意事项。
-2. 合并前必须运行 `npm run lint`、`npm run check:refresh`、`npm run test:release`、`git diff --check`；涉及交互时补测双语切换、移动布局、主题、键盘与减少动态模式。测试受阻须明确写出，不以静态检查代替交互验收。
+2. 合并前必须运行 `npm run lint`、`npm run check:refresh`、`npm run test:i18n`、`npm run test:release`、`git diff --check`；涉及交互时补测双语切换、移动布局、主题、键盘与减少动态模式。测试受阻须明确写出，不以静态检查代替交互验收。
 3. 审查 `origin/master...HEAD` 差异；阻塞性问题先修复。AI review 可辅助，但由仓库维护者明确决定是否合并；有其他维护者时优先交叉审查。
 4. 默认采用 squash merge，让一个聚焦 PR 对应一个主分支提交；确需保留多提交语义时使用 merge commit，并在 PR 说明理由。不通过直接推送绕过 PR。
 5. 合并后拉取 `master`，核对最终 SHA。工作分支不再复用；需要清理分支时单独确认，未合并的实验分支不自动删除。
@@ -234,7 +234,34 @@ backup; never blindly retry a transaction whose result is unknown.
   `data-i18n="namespace.key"` attribute and a corresponding entry in
   **both** `assets/i18n/en.json` and `assets/i18n/zh.json`
 - **Cache busting**: when `site.js` / `i18n.js` / `global.css` change,
-  bump `CACHE_BUST` in `assets/js/head-boot.js`
+  bump `CACHE_BUST` in `assets/js/head-boot.js` **and** the `head-boot.js?v=...`
+  reference in every shared-runtime HTML page; otherwise the old bootstrap may
+  keep requesting old runtime URLs. Update the demo's `preview.js?v=...` separately.
+
+## Language URLs / 语言 URL
+
+- 主站沿用 `?lang=zh` / `?lang=en`。有效 URL 参数优先于本地偏好和浏览器语言；首次成功加载后使用 replace 补齐参数，用户切换成功后使用 push，以支持前进/后退。其他参数、锚点和 history state 保留。
+- 仅对同源双语页面（含独立模型路由演示）的链接传播当前语言。首页、桌面/手机导航、正文和页脚均覆盖；`download`、纯锚点、外链、静态资源、单语 lessons/tools 不改。确需固定另一语言的链接使用 `data-lang-fixed`；新增双语路径时同步 `LOCALIZED_PATHS` 及测试。
+- 只有最新一次成功请求才能提交字典、HTML 语言、按钮状态、URL、元信息与本地偏好。加载失败保留上一成功语言；历史导航失败将 URL 恢复为实际显示语言。首次加载失败保留原始 HTML，并显示中英双语错误/重试提示、设置 `data-i18n-error` 和发出 `i18n:error`，不宣称已翻译。
+- late partials 调用 `window.__i18n.refresh()`，不通过再次 `setLang(current)` 抢占用户切换。存储被禁用或写满时仍可使用 URL 语言和本页主题切换。独立演示保持原中文默认值，也同步语言 URL 和返回主页链接。
+- `npm run test:i18n` 使用 Node 标准库执行真实运行时代码及可控 DOM/网络夹具，覆盖乱序、失败、历史、存储与导航边界；已接入 CI 与发布门禁。它不是实际浏览器、布局或无障碍完整验收。
+
+The main site keeps query-based language URLs. An explicit supported language wins
+against storage and browser preferences. Boot replaces the current history entry;
+a successful user selection pushes a new one. Back/forward and bfcache restoration
+read the URL. Only the latest dictionary request can commit; late partials refresh
+without changing the requested language. Storage failures do not abort initialization.
+
+Language is propagated only to known same-origin bilingual pages, including the
+standalone demo. Downloads, fragment-only links, external sites, static assets,
+and monolingual lessons/tools remain unchanged; `data-lang-fixed` opts out.
+New bilingual routes need a `LOCALIZED_PATHS` entry and regression coverage.
+Both bootstrap and runtime cache versions must move together.
+
+These are client-side translations: a language URL does not guarantee localized
+cards for crawlers that do not run JavaScript. Canonical URLs are unchanged; runtime
+Open Graph URLs include the committed language. Node fixture tests supplement,
+but do not replace, real browser and accessibility acceptance.
 
 ## File layout
 

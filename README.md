@@ -73,6 +73,7 @@ npm ci --ignore-scripts --no-audit --no-fund
 npm run lint           # JSON, HTML, CSS and JS
 npm run check:refresh  # bilingual keys, curated links/dates, status boundaries and vendor integrity
 npm run test:release   # packaging, preflight, failure handling and rollback
+npm run test:i18n      # URL/history/navigation, async language and storage regressions
 ```
 
 ## 模型路由演示 / Model-routing study

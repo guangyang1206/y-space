@@ -13,7 +13,8 @@
     "lint:js": "eslint \"assets/js/**/*.js\"",
     "lint:fix": "npm run lint:css -- --fix && npm run lint:js -- --fix",
     "check:refresh": "node scripts/check-refresh.mjs",
-    "test:release": "python3 -B -m unittest discover -s scripts -p 'test_release.py'"
+    "test:release": "python3 -B -m unittest discover -s scripts -p 'test_release.py'",
+    "test:i18n": "node --test scripts/test-i18n.mjs scripts/test-demo-language.mjs"
   },
   "devDependencies": {
     "eslint": "^9.0.0",

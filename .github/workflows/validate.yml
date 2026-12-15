@@ -37,6 +37,7 @@ jobs:
         run: |
           npm run lint
           npm run check:refresh
+          npm run test:i18n
           git diff --check
       - name: Test release safety without production access
         run: |

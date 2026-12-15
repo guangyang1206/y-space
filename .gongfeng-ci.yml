@@ -14,6 +14,7 @@ validate_site_and_release:
     - npm ci --ignore-scripts --no-audit --no-fund
     - npm run lint
     - npm run check:refresh
+    - npm run test:i18n
     - npm run test:release
     - bash -n deploy-mac.sh
     - bash -n deploy.sh

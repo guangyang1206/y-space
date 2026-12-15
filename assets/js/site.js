@@ -7,7 +7,8 @@
  * takes precedence over the default on subsequent visits.
  */
 (function initTheme() {
-  const saved = localStorage.getItem('theme');
+  let saved;
+  try { saved = window.localStorage.getItem('theme'); } catch (_) {}
   const theme = saved === 'light' ? 'light' : 'dark';
   document.documentElement.setAttribute('data-theme', theme);
 })();
@@ -16,7 +17,7 @@ function toggleTheme() {
   const html = document.documentElement;
   const isDark = html.getAttribute('data-theme') === 'dark';
   html.setAttribute('data-theme', isDark ? 'light' : 'dark');
-  localStorage.setItem('theme', isDark ? 'light' : 'dark');
+  try { window.localStorage.setItem('theme', isDark ? 'light' : 'dark'); } catch (_) {}
   updateThemeIcon();
 }
 
@@ -54,7 +55,7 @@ function initScrollAnimations() {
 /* ── Active Nav Link ── */
 function setActiveNav() {
   const path = window.location.pathname;
-  document.querySelectorAll('.nav-links a').forEach(link => {
+  document.querySelectorAll('.nav-links a, .mobile-nav a').forEach(link => {
     const href = link.getAttribute('href');
     // Resolve relative href to absolute
     const a = document.createElement('a');
@@ -103,25 +104,14 @@ function includePartials() {
   return Promise.all(jobs);
 }
 
-// Retry binding language switchers until the header partial is in the DOM.
-// IMPORTANT: do NOT call setLang with a hardcoded fallback here — i18n.js
-// already detects language from URL/localStorage/navigator on its own boot.
-// Forcing setLang('en') would overwrite the user's saved choice every time
-// a partial finishes loading.
+// Refresh late partials without issuing another language request. In particular,
+// do not let an old committed language cancel an in-flight user selection.
 function retryBindSwitchers(attempts) {
   attempts = attempts || 0;
   if (attempts > 20) return; // max 20 attempts (~10 seconds)
-  var ready = window.__i18n && typeof window.__i18n.bindSwitchers === 'function';
-  var switchers = document.querySelectorAll('.lang-switcher');
-  if (ready && switchers.length > 0) {
-    // Bind click handlers (idempotent — i18n.js flags bound nodes).
-    window.__i18n.bindSwitchers();
-    // If i18n.js has already resolved the language, re-apply the dict so
-    // newly-injected header/footer text gets translated. If not yet
-    // resolved, i18n.js's own boot() will apply it once fetch resolves.
-    if (window.__i18n.current) {
-      window.__i18n.setLang(window.__i18n.current);
-    }
+  var ready = window.__i18n && typeof window.__i18n.refresh === 'function';
+  if (ready) {
+    window.__i18n.refresh();
     return;
   }
   setTimeout(function () { retryBindSwitchers(attempts + 1); }, 250);

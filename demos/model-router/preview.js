@@ -36,6 +36,19 @@
   function pause() { playing=false; cancelAnimationFrame(raf); label(); }
   function seek(t) { pause(); time=Math.max(0,Math.min(D.duration,t)); draw(); }
   function tick(now) { if(!playing)return; time=Math.min(D.duration,time+(now-lastTime)/1000);lastTime=now;draw();if(time>=D.duration)pause();else raf=requestAnimationFrame(tick); }
+  function writeLanguage(method) {
+    const url = new URL(location.href);
+    url.searchParams.set('lang',lang);
+    try { history[method](history.state,'',url.href); }
+    catch { location.assign(url.href); }
+  }
+  function restoreLocation() {
+    const params = new URLSearchParams(location.search);
+    lang = params.get('lang') === 'en' ? 'en' : 'zh';
+    const explicitTheme = params.get('theme');
+    if (explicitTheme === 'dark' || explicitTheme === 'light') theme = explicitTheme;
+    localize();
+  }
   function localize() {
     document.documentElement.lang=lang==='zh'?'zh-CN':'en';
     document.documentElement.dataset.theme=theme;
@@ -43,6 +56,8 @@
     document.querySelector('meta[name="description"]').content=copy[lang].intro;
     document.querySelectorAll('[data-copy]').forEach(node => node.textContent=copy[lang][node.dataset.copy]);
     $('lang').textContent=lang==='zh'?'EN':'中文'; $('lang').setAttribute('aria-label',lang==='zh'?'Switch to English':'切换为中文');
+    $('home').href=`../../?lang=${lang}`;
+    $('home').setAttribute('aria-label',lang==='zh'?'返回 YSpace 首页':'Back to YSpace home');
     $('theme').textContent=copy[lang][theme==='light'?'dark':'light'];
     $('scenario').options[0].textContent=copy[lang].fallback;$('scenario').options[1].textContent=copy[lang].success;
     $('frame').title=copy[lang].frame;$('demo').setAttribute('aria-label',copy[lang].frame);$('scrub').setAttribute('aria-label',copy[lang].scrub);$('stepbar').setAttribute('aria-label',copy[lang].steps);
@@ -65,11 +80,14 @@
   $('play').addEventListener('click',()=>{if(reduced.matches){seek((Math.floor(time/D.stepDuration)+1)%8*D.stepDuration+.15);return;}if(playing){pause();return;}if(time>=D.duration)time=0;playing=true;lastTime=performance.now();label();raf=requestAnimationFrame(tick);});
   $('scrub').addEventListener('input',event=>seek(Number(event.target.value)));
   $('scenario').addEventListener('change',event=>{pause();scenario=event.target.value;time=0;localize();});
-  $('lang').addEventListener('click',()=>{pause();lang=lang==='zh'?'en':'zh';localize();});
+  $('lang').addEventListener('click',()=>{pause();lang=lang==='zh'?'en':'zh';localize();writeLanguage('pushState');});
   $('theme').addEventListener('click',()=>{theme=theme==='light'?'dark':'light';localize();});
   reduced.addEventListener('change',()=>{pause();localize();});
   document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});
   window.addEventListener('pagehide',pause);
+  window.addEventListener('popstate',restoreLocation);
+  window.addEventListener('pageshow',event=>{if(event.persisted)restoreLocation();});
   window.RouterDemo={seek,get state(){return {lang,theme,scenario,time,playing,reduced:reduced.matches};}};
   localize();scale();
+  if (query.get('lang') !== 'zh' && query.get('lang') !== 'en') writeLanguage('replaceState');
 })();
