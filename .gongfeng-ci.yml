@@ -1,6 +1,6 @@
 # Validation only. Production releases require separate, explicit approval.
 # This legacy runner config does not enforce GitHub branch protection.
-# The runner must provide Node.js 22, Python 3.10+, Git, and npm.
+# The runner must provide Node.js 22.22.2+ (22.x), Python 3.10+, Git, and npm.
 stages:
   - validate
 

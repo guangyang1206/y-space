@@ -86,13 +86,53 @@ production release approval or post-release browser acceptance.
 ## Local setup
 
 ```bash
-# Validation/release tooling: Node.js 22 and Python 3.10+.
+# Validation/release: Node.js 22.22.2+ (22.x); also supported: 24.15+ (24.x), 26.x.
+# Python 3.10+; CI uses Python 3.12.
 # Python is not required by the published static website.
 npm ci --ignore-scripts --no-audit --no-fund
 ```
 
 The root lockfile is tracked. Update it together with dependency changes; do not
 replace `npm ci` with an unlocked install in CI or add a skip-check release flag.
+
+### Dependency maintenance / 依赖维护
+
+- 网站保持原生 HTML/CSS/JavaScript，无框架或打包步骤。根目录 npm 包用于检查和 Three.js vendor 来源；视频制作依赖独立保存在 `demos/model-router/`，两套锁文件分别审计。
+- 检查工具采用精确稳定版本并提交锁文件。当前为 ESLint 10.17.0、直接声明的 `@eslint/js` 10.0.1、globals 17.15.0、HTMLHint 1.9.2、Stylelint 18.2.0、standard config 41.1.0。Node 要求以 `package.json` 为准；不自动升级本机或服务器运行环境。
+- GitHub Actions 的 checkout 7.0.1 / setup-node 7.2.0 / setup-python 7.1.0 固定到经官方标签核实的完整 commit SHA。它们内部使用 Node 24，要求 runner 至少 2.327.1；这与项目检查所用 Node 22.22.2+ 是两套运行环境。工作流仍只读、仅校验，保留 `persist-credentials: false`，不开放不安全 PR checkout；实际托管运行结果需在推送后确认。
+- HTMLHint 1.9.2 上游仍声明 glob `^13.0.6`。仅针对它临时 override 到 glob 14.0.9，以修复 glob/minimatch 公告链；不全局覆盖其他包。已核对 glob 14 迁移说明，实际使用的 `globSync`、`globStream`、`cwd`、`ignore`、`nodir` 保持可用。上游采用已修复版本后，应移除 override 并重新锁定、审计和回归，不能永久遗忘。
+- `npm run test:toolchain` 已纳入 `npm run lint`，校验版本一致性、真实 HTML 扫描范围、带花括号目录的绝对 ignore、HTMLHint 正反例以及 ESLint/Stylelint 的错误阻断。测试直接从 HTMLHint 解析 glob，避免测到无关副本。
+- Stylelint 18 移除的旧规则已删除。保留既有 `rgba`/`hsla` 书写习惯，以及 `.visually-hidden` 使用的 `clip` 兼容写法；仅对这些风格/兼容项设置例外，不关闭未知属性和无效值等检查。本轮不为迁移 lint 规则改动线上 CSS。
+- Three.js 0.180.0 与 HyperFrames 0.10.30 暂不升级：2026-12-15 核对 stable latest 分别为 0.187.0 / 0.10.45。Three r187 不再提供本站使用的两个 `.min.js` 官方产物，需要一起迁移入口、vendor、完整性校验、发布白名单与缓存；HyperFrames 升级也需重新核对当前 CLI 路径/参数与实际渲染结果。分别需要真实 WebGL/降级验收与中英文视频渲染验证，不能以静态 lint 代替。FFmpeg/FFprobe npm 包保持当日 latest 5.3.0/3.1.0，包版本不代表内部二进制版本。此保留不是宣称旧版本仍获长期维护；在渲染验证可用后单独复核升级。
+
+Keep the native static architecture. Root validation/vendor dependencies and the
+isolated video toolchain have separate lockfiles and audits. Use exact stable
+tooling versions, declare imported packages directly, and update the lockfile.
+The Node engine range is authoritative; installation does not upgrade system runtimes.
+Checkout 7.0.1, setup-node 7.2.0 and setup-python 7.1.0 are pinned to full commit
+SHAs verified against official tags. Their internal Node 24 requires runner
+2.327.1+, independently of the project's Node 22.22.2+ validation runtime. The
+workflow remains read-only and validation-only; hosted execution must still be
+confirmed after a push.
+
+The temporary override is scoped to HTMLHint 1.9.2 only: glob 14.0.9 replaces its
+vulnerable 13.x dependency. Review upstream and remove the override once HTMLHint
+adopts a fixed version. `test:toolchain`, included in `lint`, checks actual file
+coverage, sync/stream compatibility, absolute ignores in brace-containing paths,
+and positive/negative linter fixtures. See the [glob migration notes](https://github.com/isaacs/node-glob/blob/v14.0.9/changelog.md),
+[ESLint support policy](https://eslint.org/version-support/), and
+[Stylelint 18 migration guide](https://stylelint.io/migration-guide/to-18/).
+
+Stylelint retains the existing color-alias style and legacy screen-reader clipping
+without rewriting production CSS. Other correctness checks stay enabled. Three.js
+and HyperFrames remain pinned pending real WebGL/fallback and video-render
+acceptance; static lint is not a substitute. As checked on 2026-12-15, Three r187
+no longer ships the two official minified modules used here: upgrade its entry,
+vendor verification, release allowlist and cache chain together. HyperFrames
+0.10.45 also requires rechecking the current CLI entry, flags and actual rendering.
+FFmpeg/FFprobe npm package versions are not binary-engine version numbers.
+An audit with no known advisories is a point-in-time registry result, not a
+guarantee of security or continued support.
 
 That's it. Open any `.html` file with a static server — for example:
 

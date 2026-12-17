@@ -68,13 +68,22 @@ use isolated fixtures and mocked network operations, never production credential
 See [CONTRIBUTING.md](./CONTRIBUTING.md) for setup, review, and release requirements.
 
 ```bash
-# Node.js 22 and Python 3.10+ for validation/release tooling.
+# Validation/release: Node.js 22.22.2+ (22.x); also supported: 24.15+ (24.x), 26.x.
+# Python 3.10+; no system runtime is installed or upgraded by this project.
 npm ci --ignore-scripts --no-audit --no-fund
 npm run lint           # JSON, HTML, CSS and JS
 npm run check:refresh  # bilingual keys, curated links/dates, status boundaries and vendor integrity
 npm run test:release   # packaging, preflight, failure handling and rollback
 npm run test:i18n      # URL/history/navigation, async language and storage regressions
+npm run test:toolchain # included in lint: installed versions, glob compatibility and linter failure gates
 ```
+
+检查工具已迁移至 ESLint 10 / Stylelint 18，使用精确版本与锁文件；HTMLHint 的 glob 安全修复为限定范围的临时 override，移除条件和验证见 [依赖维护](./CONTRIBUTING.md#dependency-maintenance--依赖维护)。Three.js 与视频制作工具继续固定原版本，待真实渲染验收后单独升级；本轮未修改网站视觉或系统级运行环境。
+
+Validation uses ESLint 10 / Stylelint 18 with exact versions and a lockfile. The
+scoped HTMLHint/glob security override, regression coverage and removal criteria
+are documented in CONTRIBUTING. Three.js and video tooling remain pinned pending
+real rendering acceptance; this upgrade does not change site visuals or system runtimes.
 
 ## 模型路由演示 / Model-routing study
 
